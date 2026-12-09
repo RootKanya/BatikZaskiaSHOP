@@ -12,11 +12,20 @@
     .admin-topbar h1 { font-size: 1.15rem; margin: 0; letter-spacing: 0.5px; }
     .admin-topbar h1 span { color: #ef4444; }
     .admin-topbar p { margin: 4px 0 0; font-size: 0.8rem; color: #a8a29e; }
+    .top-actions { display: flex; gap: 10px; align-items: center; }
     .btn-back { color: #fff; text-decoration: none; border: 1px solid #44403c; padding: 8px 14px; border-radius: 999px; font-size: 0.85rem; }
     .admin-container { max-width: 1020px; margin: 24px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
     .panel-card { background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    .pin-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    .pin-row input { padding: 10px 14px; border: 1.5px solid #d6d3d1; border-radius: 10px; font-size: 1rem; width: 220px; }
+
+    /* PIN Login Gate */
+    .login-card { max-width: 420px; margin: 48px auto; text-align: center; padding: 28px 24px; }
+    .login-card h2 { margin: 0 0 6px; font-size: 1.25rem; }
+    .login-card p { margin: 0 0 18px; font-size: 0.88rem; color: #78716c; }
+    .login-form { display: flex; flex-direction: column; gap: 12px; }
+    .login-form input { padding: 12px 14px; border: 1.5px solid #d6d3d1; border-radius: 12px; font-size: 1.1rem; text-align: center; letter-spacing: 4px; }
+
+    /* Workspace */
+    .hidden { display: none !important; }
     .add-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
     .add-form { display: none; margin-top: 16px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .add-form.open { display: grid; }
@@ -25,9 +34,11 @@
     .field-group input, .field-group select, .field-group textarea { padding: 9px 12px; border: 1px solid #d6d3d1; border-radius: 10px; font-size: 0.92rem; font-family: inherit; }
     .product-row { display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: center; }
     .product-row img { width: 92px; height: 92px; object-fit: cover; border-radius: 12px; border: 1px solid #e7e5e4; }
-    .product-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 8px; }
-    .btn-primary { background: #dc2626; color: #fff; border: none; padding: 11px 20px; border-radius: 999px; font-weight: 600; cursor: pointer; font-size: 0.92rem; }
+    .product-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 8px; }
+    .btn-primary { background: #dc2626; color: #fff; border: none; padding: 11px 22px; border-radius: 999px; font-weight: 600; cursor: pointer; font-size: 0.92rem; }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
     .btn-secondary { background: #1c1917; color: #fff; border: none; padding: 9px 16px; border-radius: 999px; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
+    .btn-lock { background: transparent; color: #fca5a5; border: 1px solid #7f1d1d; padding: 7px 12px; border-radius: 999px; font-size: 0.8rem; cursor: pointer; }
     .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #141210; color: #e7e5e4; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; z-index: 50; }
     @media (max-width: 600px) { .product-row { grid-template-columns: 72px 1fr; } .product-row img { width: 72px; height: 72px; } }
   </style>
@@ -38,19 +49,27 @@
       <h1><span>ADMIN</span> KARKLU × BATIK ZAKIA</h1>
       <p>Pengaturan Kode SKU, Harga, dan Ketersediaan Stok Katalog</p>
     </div>
-    <a href="index.html" class="btn-back">← Lihat Halaman Pembeli</a>
+    <div class="top-actions">
+      <button type="button" id="lockBtn" class="btn-lock hidden">Kunci Sesi</button>
+      <a href="index.html" class="btn-back">← Lihat Halaman Pembeli</a>
+    </div>
   </header>
 
-  <main class="admin-container">
-    <!-- PIN Card -->
-    <section class="panel-card pin-row">
-      <div>
-        <strong>PIN Keamanan Admin</strong>
-        <div style="font-size:0.82rem;color:#78716c;margin-top:2px;">Masukkan PIN sebelum menekan tombol Simpan Perubahan</div>
-      </div>
-      <input type="password" id="adminPin" placeholder="Masukkan PIN (contoh: 123456)" />
-    </section>
+  <!-- Step 1: Gerbang PIN Awal -->
+  <section id="pinGate" class="admin-container">
+    <div class="panel-card login-card">
+      <h2>Masuk Panel Admin</h2>
+      <p>Masukkan PIN keamanan satu kali untuk mulai mengedit katalog batik.</p>
+      <form id="pinLoginForm" class="login-form">
+        <input type="password" id="pinInput" inputmode="numeric" placeholder="••••••" required />
+        <button type="submit" class="btn-primary" id="unlockBtn">Buka Katalog</button>
+      </form>
+      <div id="loginError" style="color:#dc2626;font-size:0.84rem;margin-top:10px;"></div>
+    </div>
+  </section>
 
+  <!-- Step 2: Workspace Bebas Edit setelah PIN dibuka -->
+  <main id="adminWorkspace" class="admin-container hidden">
     <!-- Tambah Motif Batik Baru -->
     <section class="panel-card">
       <div class="add-header" id="toggleAddBtn">
@@ -112,17 +131,28 @@
     <div id="adminProductList" style="display:flex;flex-direction:column;gap:14px;"></div>
   </main>
 
-  <footer class="bottom-bar">
-    <span id="statusText" style="font-size:0.88rem;">Siap menyinkronkan katalog...</span>
-    <button type="button" class="btn-primary" id="saveAllBtn">Simpan Perubahan</button>
+  <footer id="adminFooter" class="bottom-bar hidden">
+    <span id="statusText" style="font-size:0.88rem;">Siap mengedit katalog.</span>
+    <button type="button" class="btn-primary" id="saveAllBtn">Simpan Semua Perubahan</button>
   </footer>
 
   <script src="js/products.js"></script>
   <script>
+    const SESSION_KEY = 'bz_admin_pin';
+    const pinGate = document.getElementById('pinGate');
+    const adminWorkspace = document.getElementById('adminWorkspace');
+    const adminFooter = document.getElementById('adminFooter');
+    const lockBtn = document.getElementById('lockBtn');
+    const pinLoginForm = document.getElementById('pinLoginForm');
+    const pinInput = document.getElementById('pinInput');
+    const loginError = document.getElementById('loginError');
+    const unlockBtn = document.getElementById('unlockBtn');
+
     const listContainer = document.getElementById('adminProductList');
     const statusText = document.getElementById('statusText');
     const addForm = document.getElementById('addProductForm');
     const toggleAddBtn = document.getElementById('toggleAddBtn');
+    const saveAllBtn = document.getElementById('saveAllBtn');
 
     let catalogItems = BATIK_PRODUCTS.map((p) => ({
       id: p.id,
@@ -135,6 +165,61 @@
       filosofi: p.philosophy || '',
       gambar: p.image || 'assets/images/batik/Cakra Palah.jpeg'
     }));
+
+    function showWorkspace() {
+      pinGate.classList.add('hidden');
+      adminWorkspace.classList.remove('hidden');
+      adminFooter.classList.remove('hidden');
+      lockBtn.classList.remove('hidden');
+      renderAdminList();
+      loadFromSheets();
+    }
+
+    lockBtn.addEventListener('click', () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      location.reload();
+    });
+
+    pinLoginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const enteredPin = pinInput.value.trim();
+      if (!enteredPin) return;
+
+      loginError.textContent = '';
+      unlockBtn.disabled = true;
+      unlockBtn.textContent = 'Memeriksa PIN...';
+
+      // Verifikasi PIN ke Apps Script sekaligus menyinkronkan data awal
+      if (SHOP_CONFIG.apiUrl && SHOP_CONFIG.apiUrl.startsWith('http')) {
+        try {
+          const getRes = await fetch(SHOP_CONFIG.apiUrl);
+          const getData = await getRes.json();
+          if (getData.ok && Array.isArray(getData.items) && getData.items.length > 0) {
+            catalogItems = getData.items;
+          }
+
+          const checkRes = await fetch(SHOP_CONFIG.apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ pin: enteredPin, items: catalogItems })
+          });
+          const checkData = await checkRes.json();
+          if (!checkData.ok) {
+            loginError.textContent = checkData.error || 'PIN salah. Silakan coba lagi.';
+            unlockBtn.disabled = false;
+            unlockBtn.textContent = 'Buka Katalog';
+            return;
+          }
+        } catch (err) {
+          // Jika jaringan lambat, izinkan masuk dan validasi ulang saat Simpan
+        }
+      }
+
+      sessionStorage.setItem(SESSION_KEY, enteredPin);
+      unlockBtn.disabled = false;
+      unlockBtn.textContent = 'Buka Katalog';
+      showWorkspace();
+    });
 
     toggleAddBtn.addEventListener('click', () => {
       addForm.classList.toggle('open');
@@ -198,6 +283,7 @@
           const i = Number(el.dataset.idx);
           const field = el.dataset.field;
           catalogItems[i][field] = field === 'harga' ? Number(el.value) || 0 : el.value;
+          statusText.textContent = 'Ada perubahan belum disimpan.';
         });
       });
     }
@@ -225,64 +311,56 @@
 
       renderAdminList();
       addForm.classList.remove('open');
-      statusText.textContent = 'Motif baru ditambahkan ke daftar. Klik "Simpan Perubahan" untuk menyimpan ke Google Sheets.';
+      statusText.textContent = 'Motif baru ditambahkan. Klik "Simpan Semua Perubahan" untuk menyinkronkan.';
     });
 
     async function loadFromSheets() {
-      if (!SHOP_CONFIG.apiUrl || !SHOP_CONFIG.apiUrl.startsWith('http')) {
-        statusText.textContent = 'Mode lokal (URL Apps Script belum terpasang).';
-        return;
-      }
-      statusText.textContent = 'Menyinkronkan dengan Google Sheets...';
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 8000);
+      if (!SHOP_CONFIG.apiUrl || !SHOP_CONFIG.apiUrl.startsWith('http')) return;
       try {
-        const res = await fetch(SHOP_CONFIG.apiUrl, { signal: controller.signal });
-        clearTimeout(timeoutId);
+        const res = await fetch(SHOP_CONFIG.apiUrl);
         const data = await res.json();
         if (data.ok && Array.isArray(data.items) && data.items.length > 0) {
           catalogItems = data.items;
           renderAdminList();
           statusText.textContent = `Terhubung dengan Google Sheets (${catalogItems.length} motif).`;
-        } else {
-          statusText.textContent = 'Google Sheet masih kosong — klik "Simpan Perubahan" untuk mengisi 10 motif awal.';
         }
-      } catch (err) {
-        statusText.textContent = 'Menggunakan data katalog bawaan (klik "Simpan Perubahan" untuk sinkronisasi ke Sheets).';
-      }
+      } catch (_) {}
     }
 
-    document.getElementById('saveAllBtn').addEventListener('click', async () => {
-      const pin = document.getElementById('adminPin').value.trim();
-      if (!pin) return alert('Masukkan PIN Keamanan Admin terlebih dahulu.');
-      if (!SHOP_CONFIG.apiUrl || !SHOP_CONFIG.apiUrl.startsWith('http')) {
-        return alert('URL Google Apps Script belum dipasang di js/products.js.');
-      }
+    saveAllBtn.addEventListener('click', async () => {
+      const savedPin = sessionStorage.getItem(SESSION_KEY);
+      if (!savedPin) return location.reload();
 
+      saveAllBtn.disabled = true;
+      saveAllBtn.textContent = 'Menyimpan...';
       statusText.textContent = 'Menyimpan perubahan ke Google Sheets...';
+
       try {
         const res = await fetch(SHOP_CONFIG.apiUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ pin, items: catalogItems })
+          body: JSON.stringify({ pin: savedPin, items: catalogItems })
         });
         const result = await res.json();
         if (result.ok) {
-          statusText.textContent = 'Berhasil disimpan ke Google Sheets! (' + new Date().toLocaleTimeString('id-ID') + ')';
-          alert('Perubahan katalog berhasil disimpan!');
+          statusText.textContent = 'Tersimpan ke Google Sheets (' + new Date().toLocaleTimeString('id-ID') + ')';
         } else {
-          statusText.textContent = 'Gagal menyimpan: ' + (result.error || 'PIN salah');
-          alert('Gagal menyimpan: ' + (result.error || 'Periksa kembali PIN Anda.'));
+          sessionStorage.removeItem(SESSION_KEY);
+          alert('Sesi PIN tidak valid: ' + (result.error || 'Silakan masuk ulang.'));
+          location.reload();
         }
       } catch (err) {
-        statusText.textContent = 'Terjadi gangguan jaringan saat menyimpan.';
-        alert('Gagal terhubung ke Google Sheets: ' + err.message);
+        statusText.textContent = 'Gagal menyimpan: ' + err.message;
+      } finally {
+        saveAllBtn.disabled = false;
+        saveAllBtn.textContent = 'Simpan Semua Perubahan';
       }
     });
 
-    // Render 10 produk bawaan seketika tanpa menunggu jaringan
-    renderAdminList();
-    loadFromSheets();
+    // Jika sesi PIN sudah aktif di tab ini, langsung buka workspace
+    if (sessionStorage.getItem(SESSION_KEY)) {
+      showWorkspace();
+    }
   </script>
 </body>
 </html>
