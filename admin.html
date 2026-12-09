@@ -4,362 +4,753 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Admin Katalog — KarKlu × Batik Zakia</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <title>Seller Centre — KarKlu × Batik Zakia</title>
   <style>
-    body { background: #f4f2ee; color: #1c1917; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding-bottom: 92px; }
-    .admin-topbar { background: #141210; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d92b2b; }
-    .admin-topbar h1 { font-size: 1.15rem; margin: 0; letter-spacing: 0.5px; }
-    .admin-topbar h1 span { color: #ef4444; }
-    .admin-topbar p { margin: 4px 0 0; font-size: 0.8rem; color: #a8a29e; }
-    .top-actions { display: flex; gap: 10px; align-items: center; }
-    .btn-back { color: #fff; text-decoration: none; border: 1px solid #44403c; padding: 8px 14px; border-radius: 999px; font-size: 0.85rem; }
-    .admin-container { max-width: 1020px; margin: 24px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
-    .panel-card { background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-
-    /* PIN Login Gate */
-    .login-card { max-width: 420px; margin: 48px auto; text-align: center; padding: 28px 24px; }
-    .login-card h2 { margin: 0 0 6px; font-size: 1.25rem; }
-    .login-card p { margin: 0 0 18px; font-size: 0.88rem; color: #78716c; }
-    .login-form { display: flex; flex-direction: column; gap: 12px; }
-    .login-form input { padding: 12px 14px; border: 1.5px solid #d6d3d1; border-radius: 12px; font-size: 1.1rem; text-align: center; letter-spacing: 4px; }
-
-    /* Workspace */
+    :root {
+      --brand: #d92b2b;
+      --brand-dark: #b91c1c;
+      --green: #16a34a;
+      --bg: #f6f6f6;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
     .hidden { display: none !important; }
-    .add-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-    .add-form { display: none; margin-top: 16px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .add-form.open { display: grid; }
-    .field-group { display: flex; flex-direction: column; gap: 5px; }
-    .field-group label { font-size: 0.78rem; font-weight: 600; color: #57534e; }
-    .field-group input, .field-group select, .field-group textarea { padding: 9px 12px; border: 1px solid #d6d3d1; border-radius: 10px; font-size: 0.92rem; font-family: inherit; }
-    .product-row { display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: center; }
-    .product-row img { width: 92px; height: 92px; object-fit: cover; border-radius: 12px; border: 1px solid #e7e5e4; }
-    .product-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 8px; }
-    .btn-primary { background: #dc2626; color: #fff; border: none; padding: 11px 22px; border-radius: 999px; font-weight: 600; cursor: pointer; font-size: 0.92rem; }
-    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
-    .btn-secondary { background: #1c1917; color: #fff; border: none; padding: 9px 16px; border-radius: 999px; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
-    .btn-lock { background: transparent; color: #fca5a5; border: 1px solid #7f1d1d; padding: 7px 12px; border-radius: 999px; font-size: 0.8rem; cursor: pointer; }
-    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #141210; color: #e7e5e4; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; z-index: 50; }
-    @media (max-width: 600px) { .product-row { grid-template-columns: 72px 1fr; } .product-row img { width: 72px; height: 72px; } }
+
+    /* Top Header */
+    .topbar {
+      background: #141210;
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--brand);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .topbar h1 { margin: 0; font-size: 1.05rem; letter-spacing: 0.4px; }
+    .topbar h1 span { color: #ef4444; }
+    .topbar small { display: block; color: #9ca3af; font-size: 0.78rem; }
+    .topbar-right { display: flex; gap: 10px; align-items: center; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: #f9fafb; }
+    .btn-dark { background: transparent; color: #fff; border-color: #4b5563; }
+    .btn-dark:hover { background: #262626; }
+    .btn-primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+    .btn-green:hover { background: #15803d; }
+
+    /* SCREEN 1: 6-Box PIN Gate */
+    .pin-screen {
+      min-height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .pin-box-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 28px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+    .pin-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: #fef2f2;
+      color: var(--brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+    .pin-box-card h2 { margin: 0 0 6px; font-size: 1.25rem; }
+    .pin-box-card p { margin: 0 0 22px; color: var(--muted); font-size: 0.88rem; }
+    .otp-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .otp-digit {
+      width: 46px;
+      height: 52px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .otp-digit:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(217,43,43,0.12);
+    }
+    .pin-error { color: var(--brand); font-size: 0.84rem; min-height: 20px; margin-top: 10px; }
+
+    /* SCREEN 2: Shopee-Style Inventory Table */
+    .container { max-width: 1120px; margin: 24px auto; padding: 0 16px 48px; }
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .page-header h2 { margin: 0; font-size: 1.2rem; }
+    .status-pill {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .table-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th {
+      background: #fafafa;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #f3f4f6;
+      vertical-align: middle;
+      font-size: 0.9rem;
+    }
+    tr:last-child td { border-bottom: none; }
+    .prod-cell { display: flex; align-items: center; gap: 12px; }
+    .prod-thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .inline-input, .inline-select {
+      padding: 7px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+    .inline-input.sku { max-width: 115px; font-family: monospace; }
+    .inline-input.price { max-width: 130px; }
+    .inline-select.stock { max-width: 145px; }
+
+    /* SCREEN 3: Shopee-Style Add / Edit Posting Page */
+    .editor-topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 60px;
+      z-index: 30;
+    }
+    .editor-grid {
+      max-width: 1080px;
+      margin: 24px auto;
+      padding: 0 16px 60px;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 20px;
+      align-items: start;
+    }
+    .editor-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .editor-section h3 { margin: 0 0 16px; font-size: 1.02rem; border-bottom: 1px solid #f3f4f6; padding-bottom: 10px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 0.82rem; font-weight: 600; color: #374151; }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .img-upload-box {
+      border: 2px dashed #d1d5db;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: #fafafa;
+    }
+    .img-preview-lg {
+      width: 120px;
+      height: 120px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .side-nav {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      position: sticky;
+      top: 130px;
+    }
+    .side-nav a {
+      display: block;
+      padding: 9px 12px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      border-left: 3px solid transparent;
+    }
+    .side-nav a.active {
+      color: var(--green);
+      font-weight: 600;
+      border-left-color: var(--green);
+    }
+    @media (max-width: 820px) {
+      .editor-grid { grid-template-columns: 1fr; }
+      .side-nav { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <header class="admin-topbar">
-    <div>
-      <h1><span>ADMIN</span> KARKLU × BATIK ZAKIA</h1>
-      <p>Pengaturan Kode SKU, Harga, dan Ketersediaan Stok Katalog</p>
+  <!-- Global Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div>
+        <h1><span>SELLER CENTRE</span> KARKLU × BATIK ZAKIA</h1>
+        <small>Manajemen Katalog Griya Batik Zakia — Desa Jugo, Blitar</small>
+      </div>
     </div>
-    <div class="top-actions">
-      <button type="button" id="lockBtn" class="btn-lock hidden">Kunci Sesi</button>
-      <a href="index.html" class="btn-back">← Lihat Halaman Pembeli</a>
+    <div class="topbar-right">
+      <button type="button" id="lockSessionBtn" class="btn btn-dark hidden">Kunci PIN</button>
+      <a href="index.html" class="btn btn-dark">← Halaman Pembeli</a>
     </div>
   </header>
 
-  <!-- Step 1: Gerbang PIN Awal -->
-  <section id="pinGate" class="admin-container">
-    <div class="panel-card login-card">
-      <h2>Masuk Panel Admin</h2>
-      <p>Masukkan PIN keamanan satu kali untuk mulai mengedit katalog batik.</p>
-      <form id="pinLoginForm" class="login-form">
-        <input type="password" id="pinInput" inputmode="numeric" placeholder="••••••" required />
-        <button type="submit" class="btn-primary" id="unlockBtn">Buka Katalog</button>
-      </form>
-      <div id="loginError" style="color:#dc2626;font-size:0.84rem;margin-top:10px;"></div>
+  <!-- =========================================================
+       SCREEN 1: 6-BOX PIN LOGIN (SEPERTI GAMBAR 2)
+       ========================================================= -->
+  <section id="screenPin" class="pin-screen">
+    <div class="pin-box-card">
+      <div class="pin-icon">🔐</div>
+      <h2>Masuk dengan PIN Admin</h2>
+      <p>Masukkan 6 digit PIN keamanan satu kali untuk mengelola katalog produk.</p>
+
+      <div class="otp-row" id="otpRow">
+        <input type="password" inputmode="numeric" maxlength="1" class="otp-digit" />
+        <input type="password" inputmode="numeric" maxlength="1" class="otp-digit" />
+        <input type="password" inputmode="numeric" maxlength="1" class="otp-digit" />
+        <input type="password" inputmode="numeric" maxlength="1" class="otp-digit" />
+        <input type="password" inputmode="numeric" maxlength="1" class="otp-digit" />
+        <input type="password" inputmode="numeric" maxlength="1" class="otp-digit" />
+      </div>
+
+      <button type="button" id="unlockPinBtn" class="btn btn-primary" style="width:100%;justify-content:center;padding:11px;">
+        Buka Katalog
+      </button>
+      <div id="pinErrorMsg" class="pin-error"></div>
     </div>
   </section>
 
-  <!-- Step 2: Workspace Bebas Edit setelah PIN dibuka -->
-  <main id="adminWorkspace" class="admin-container hidden">
-    <!-- Tambah Motif Batik Baru -->
-    <section class="panel-card">
-      <div class="add-header" id="toggleAddBtn">
-        <div>
-          <strong>+ Tambah Motif Batik Baru</strong>
-          <div style="font-size:0.82rem;color:#78716c;margin-top:2px;">Klik untuk menambah produk baru beserta foto kain ke katalog</div>
-        </div>
-        <button type="button" class="btn-secondary">Buka Form</button>
+  <!-- =========================================================
+       SCREEN 2: TABEL KATALOG PRODUK (SEPERTI GAMBAR 3)
+       ========================================================= -->
+  <main id="screenCatalog" class="container hidden">
+    <div class="page-header">
+      <div>
+        <h2>Daftar Produk Katalog (<span id="productCount">0</span>)</h2>
+        <span id="syncStatus" class="status-pill" style="display:inline-block;margin-top:6px;">Siap menyinkronkan...</span>
       </div>
-
-      <div class="add-form" id="addProductForm">
-        <div class="field-group">
-          <label>Kode SKU Baru</label>
-          <input type="text" id="newSku" placeholder="Contoh: BZ-JG-04" />
-        </div>
-        <div class="field-group">
-          <label>Nama Motif Batik</label>
-          <input type="text" id="newName" placeholder="Contoh: Batik Sekar Jagad Blitar" />
-        </div>
-        <div class="field-group">
-          <label>Kategori Seri</label>
-          <select id="newCategory">
-            <option value="cakra-palah">Seri Cakra Palah</option>
-            <option value="khas-jugo" selected>Variasi Khas Desa Jugo</option>
-            <option value="batik-komisi">Batik Komisi Eksklusif</option>
-          </select>
-        </div>
-        <div class="field-group">
-          <label>Harga Kain (Rp)</label>
-          <input type="number" id="newPrice" value="175000" step="1000" />
-        </div>
-        <div class="field-group">
-          <label>Status Stok</label>
-          <select id="newStock">
-            <option value="Tersedia">Tersedia</option>
-            <option value="Stok Menipis">Stok Menipis</option>
-            <option value="Habis">Habis</option>
-          </select>
-        </div>
-        <div class="field-group">
-          <label>Foto Kain Batik (Otomatis Dikompres)</label>
-          <input type="file" id="newImageFile" accept="image/*" />
-        </div>
-        <div class="field-group" style="grid-column: 1 / -1;">
-          <label>Deskripsi Singkat</label>
-          <input type="text" id="newDesc" placeholder="Deskripsi motif, ukuran ± 200 cm × 115 cm, bahan katun primisima..." />
-        </div>
-        <div class="field-group" style="grid-column: 1 / -1;">
-          <label>Filosofi Motif</label>
-          <textarea id="newPhilosophy" rows="2" placeholder="Makna filosofis motif batik karya perajin Desa Jugo..."></textarea>
-        </div>
-        <div style="grid-column: 1 / -1; display:flex; justify-content:flex-end;">
-          <button type="button" class="btn-secondary" id="addItemBtn">+ Masukkan ke Daftar Katalog</button>
-        </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" id="openNewPostBtn" class="btn">+ Tambah Produk Baru</button>
+        <button type="button" id="publishAllBtn" class="btn btn-green">Save & Publish</button>
       </div>
-    </section>
+    </div>
 
-    <!-- Daftar Produk -->
-    <div id="adminProductList" style="display:flex;flex-direction:column;gap:14px;"></div>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Motif Batik</th>
+            <th>Kode SKU</th>
+            <th>Harga (Rp)</th>
+            <th>Status Stok</th>
+            <th style="text-align:right;">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="catalogTableBody"></tbody>
+      </table>
+    </div>
   </main>
 
-  <footer id="adminFooter" class="bottom-bar hidden">
-    <span id="statusText" style="font-size:0.88rem;">Siap mengedit katalog.</span>
-    <button type="button" class="btn-primary" id="saveAllBtn">Simpan Semua Perubahan</button>
-  </footer>
+  <!-- =========================================================
+       SCREEN 3: HALAMAN POSTING / EDIT PRODUK + FOTO
+       ========================================================= -->
+  <section id="screenEditor" class="hidden">
+    <div class="editor-topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button type="button" id="backToCatalogBtn" class="btn">← Kembali</button>
+        <strong id="editorTitle" style="font-size:1.05rem;">Tambah Produk Batik Baru</strong>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button type="button" id="deleteItemBtn" class="btn hidden" style="color:#dc2626;border-color:#fecaca;">Hapus</button>
+        <button type="button" id="saveProductPostBtn" class="btn btn-green">Save & Publish</button>
+      </div>
+    </div>
+
+    <div class="editor-grid">
+      <div>
+        <!-- Foto Produk -->
+        <div class="editor-section" id="sec-images">
+          <h3>Foto Motif Batik</h3>
+          <div class="img-upload-box">
+            <img id="editImgPreview" class="img-preview-lg" src="assets/images/batik/Cakra Palah.jpeg" alt="Preview Batik" />
+            <div>
+              <label for="editImgInput" class="btn" style="margin-bottom:8px;">Pilih / Ganti Foto Kain</label>
+              <input type="file" id="editImgInput" accept="image/*" class="hidden" />
+              <div style="font-size:0.8rem;color:var(--muted);">
+                Foto otomatis dikompres agar ringan saat disimpan ke katalog online.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Informasi Dasar -->
+        <div class="editor-section" id="sec-basic">
+          <h3>Informasi Dasar Motif</h3>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Nama Motif Batik *</label>
+              <input type="text" id="editName" placeholder="Contoh: Batik Sekar Jagad Blitar" />
+            </div>
+            <div class="form-group">
+              <label>Kategori Seri</label>
+              <select id="editCategory">
+                <option value="cakra-palah">Seri Cakra Palah • Ikon Blitar</option>
+                <option value="khas-jugo">Variasi Khas Desa Jugo</option>
+                <option value="batik-komisi">Batik Komisi Eksklusif</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Kode SKU</label>
+              <input type="text" id="editSku" placeholder="Contoh: BZ-JG-04" />
+            </div>
+            <div class="form-group full">
+              <label>Deskripsi Singkat Produk</label>
+              <input type="text" id="editDesc" placeholder="Ukuran ± 200 cm × 115 cm • Bahan Katun Primisima Halus..." />
+            </div>
+            <div class="form-group full">
+              <label>Filosofi & Cerita Motif</label>
+              <textarea id="editPhilosophy" rows="3" placeholder="Ceritakan makna motif batik karya perajin Desa Jugo..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Harga & Stok -->
+        <div class="editor-section" id="sec-sales">
+          <h3>Harga & Ketersediaan Stok</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Harga Kain (Rp)</label>
+              <input type="number" id="editPrice" value="175000" step="1000" />
+            </div>
+            <div class="form-group">
+              <label>Status Stok</label>
+              <select id="editStock">
+                <option value="Tersedia">Tersedia</option>
+                <option value="Stok Menipis">Stok Menipis</option>
+                <option value="Habis">Habis</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Navigasi ala Shopee -->
+      <aside class="side-nav">
+        <a href="#sec-images" class="active">Foto Produk</a>
+        <a href="#sec-basic">Informasi Dasar</a>
+        <a href="#sec-sales">Harga & Stok</a>
+      </aside>
+    </div>
+  </section>
 
   <script src="js/products.js"></script>
   <script>
-    const SESSION_KEY = 'bz_admin_pin';
-    const pinGate = document.getElementById('pinGate');
-    const adminWorkspace = document.getElementById('adminWorkspace');
-    const adminFooter = document.getElementById('adminFooter');
-    const lockBtn = document.getElementById('lockBtn');
-    const pinLoginForm = document.getElementById('pinLoginForm');
-    const pinInput = document.getElementById('pinInput');
-    const loginError = document.getElementById('loginError');
-    const unlockBtn = document.getElementById('unlockBtn');
+    // Fallback bawaan agar daftar produk TIDAK PERNAH kosong
+    const FALLBACK_API_URL = 'https://script.google.com/macros/s/AKfycbwezKCM-Occ0kuSgDksCfOE7oNoK12OUNxbb3-37QWKlVJMy6RISmzhDBTkz_PTkCyh/exec';
+    const FALLBACK_PRODUCTS = [
+      { id: 'cakra-palah', sku: 'BZ-CP-01', nama: 'Batik Cakra Palah', kategori: 'cakra-palah', harga: 175000, stok: 'Tersedia', deskripsi: 'Motif ikonik khas Kabupaten Blitar yang terinspirasi dari ornamen sakral Candi Palah.', filosofi: 'Identitas utama batik Blitar yang mengangkat filosofi keseimbangan semesta.', gambar: 'assets/images/batik/Cakra Palah.jpeg' },
+      { id: 'cakra-palah-remukan', sku: 'BZ-CP-02', nama: 'Batik Cakra Palah Remukan', kategori: 'cakra-palah', harga: 175000, stok: 'Tersedia', deskripsi: 'Perpaduan motif klasik Cakra Palah dengan efek retakan malam (remukan).', filosofi: 'Tekstur remukan melambangkan ketangguhan dan keindahan.', gambar: 'assets/images/batik/Cakra Palah Remukan.jpeg' },
+      { id: 'koi-cakra-palah', sku: 'BZ-CP-03', nama: 'Batik Koi Cakra Palah', kategori: 'cakra-palah', harga: 175000, stok: 'Tersedia', deskripsi: 'Kombinasi elegan ornamen Cakra Palah dengan gerak ikan koi Blitar.', filosofi: 'Menghadirkan doa keberuntungan dan ketekunan.', gambar: 'assets/images/batik/Koi Cakra Palah.jpeg' },
+      { id: 'laba-laba-cakra-palah', sku: 'BZ-CP-04', nama: 'Batik Laba-Laba Cakra Palah', kategori: 'cakra-palah', harga: 175000, stok: 'Tersedia', deskripsi: 'Eksplorasi kontemporer motif jaring laba-laba berpadu ornamen Cakra Palah.', filosofi: 'Melambangkan ketelitian dan kekuatan jejaring persaudaraan.', gambar: 'assets/images/batik/Laba-laba Cakra Palah.jpeg' },
+      { id: 'sajugo', sku: 'BZ-JG-01', nama: 'Batik Sajugo (Khas Desa Jugo)', kategori: 'khas-jugo', harga: 175000, stok: 'Tersedia', deskripsi: 'Motif kebanggaan Desa Jugo, Kecamatan Kesamben.', filosofi: 'Bermakna satu tujuan dan keselarasan hidup warga Desa Jugo.', gambar: 'assets/images/batik/Sajugo.jpeg' },
+      { id: 'sinabdo', sku: 'BZ-JG-02', nama: 'Batik Sinabdo', kategori: 'khas-jugo', harga: 175000, stok: 'Tersedia', deskripsi: 'Motif bernuansa klasik Jawa yang memancarkan kewibawaan.', filosofi: 'Terinspirasi dari kata Sabdo (titah kebajikan).', gambar: 'assets/images/batik/Sinabdo.jpeg' },
+      { id: 'kuda-lumping', sku: 'BZ-JG-03', nama: 'Batik Kuda Lumping', kategori: 'khas-jugo', harga: 175000, stok: 'Tersedia', deskripsi: 'Mengangkat semangat kesenian tradisional Jaranan/Kuda Lumping Blitar.', filosofi: 'Merayakan energi gotong royong dan seni rakyat Blitar.', gambar: 'assets/images/batik/Kuda Lumping.jpeg' },
+      { id: 'batik-komisi-burung-enggang', sku: 'BZ-KM-01', nama: 'Batik Komisi — Burung Enggang', kategori: 'batik-komisi', harga: 175000, stok: 'Tersedia', deskripsi: 'Karya pesanan khusus bermotif Burung Enggang.', filosofi: 'Simbol keluhuran derajat dan harmoni Nusantara.', gambar: 'assets/images/batik/Batik Komisi Burung Enggang.jpeg' },
+      { id: 'batik-komisi-iphi-1', sku: 'BZ-KM-02', nama: 'Batik Komisi — Motif IPHI (Varian I)', kategori: 'batik-komisi', harga: 175000, stok: 'Tersedia', deskripsi: 'Desain batik seragam khusus untuk IPHI.', filosofi: 'Identitas kebersamaan keluarga besar IPHI.', gambar: 'assets/images/batik/Batik Komisi – Motif IPHI.jpeg' },
+      { id: 'batik-komisi-iphi-2', sku: 'BZ-KM-03', nama: 'Batik Komisi — Motif IPHI (Varian II)', kategori: 'batik-komisi', harga: 175000, stok: 'Tersedia', deskripsi: 'Varian warna alternatif Motif IPHI.', filosofi: 'Palet warna teduh dan berwibawa untuk seragam IPHI.', gambar: 'assets/images/batik/Batik Komisi – Motif IPHI (2).jpeg' }
+    ];
 
-    const listContainer = document.getElementById('adminProductList');
-    const statusText = document.getElementById('statusText');
-    const addForm = document.getElementById('addProductForm');
-    const toggleAddBtn = document.getElementById('toggleAddBtn');
-    const saveAllBtn = document.getElementById('saveAllBtn');
+    const API_URL = (typeof SHOP_CONFIG !== 'undefined' && SHOP_CONFIG.apiUrl) ? SHOP_CONFIG.apiUrl : FALLBACK_API_URL;
+    let catalogItems = (typeof BATIK_PRODUCTS !== 'undefined' && Array.isArray(BATIK_PRODUCTS) && BATIK_PRODUCTS.length > 0)
+      ? BATIK_PRODUCTS.map((p) => ({
+          id: p.id,
+          sku: p.sku || '',
+          nama: p.name,
+          kategori: p.category || 'khas-jugo',
+          harga: Number(p.price) || 175000,
+          stok: p.stok || 'Tersedia',
+          deskripsi: p.shortDesc || '',
+          filosofi: p.philosophy || '',
+          gambar: p.image || 'assets/images/batik/Cakra Palah.jpeg'
+        }))
+      : [...FALLBACK_PRODUCTS];
 
-    let catalogItems = BATIK_PRODUCTS.map((p) => ({
-      id: p.id,
-      sku: p.sku || '',
-      nama: p.name,
-      kategori: p.category || 'khas-jugo',
-      harga: Number(p.price) || 175000,
-      stok: p.stok || 'Tersedia',
-      deskripsi: p.shortDesc || '',
-      filosofi: p.philosophy || '',
-      gambar: p.image || 'assets/images/batik/Cakra Palah.jpeg'
-    }));
+    const SESSION_KEY = 'bz_admin_pin_v3';
+    let editingIndex = -1; // -1 = produk baru
+    let currentEditorImage = 'assets/images/batik/Cakra Palah.jpeg';
 
-    function showWorkspace() {
-      pinGate.classList.add('hidden');
-      adminWorkspace.classList.remove('hidden');
-      adminFooter.classList.remove('hidden');
-      lockBtn.classList.remove('hidden');
-      renderAdminList();
-      loadFromSheets();
+    // Elements
+    const screenPin = document.getElementById('screenPin');
+    const screenCatalog = document.getElementById('screenCatalog');
+    const screenEditor = document.getElementById('screenEditor');
+    const lockSessionBtn = document.getElementById('lockSessionBtn');
+    const otpDigits = Array.from(document.querySelectorAll('.otp-digit'));
+    const unlockPinBtn = document.getElementById('unlockPinBtn');
+    const pinErrorMsg = document.getElementById('pinErrorMsg');
+    const syncStatus = document.getElementById('syncStatus');
+    const catalogTableBody = document.getElementById('catalogTableBody');
+    const productCount = document.getElementById('productCount');
+
+    // 6-box PIN auto-advance & backspace navigation
+    otpDigits.forEach((box, idx) => {
+      box.addEventListener('input', () => {
+        box.value = box.value.replace(/\D/g, '').slice(0, 1);
+        if (box.value && idx < otpDigits.length - 1) {
+          otpDigits[idx + 1].focus();
+        }
+        if (getEnteredPin().length === 6) {
+          verifyAndUnlock();
+        }
+      });
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !box.value && idx > 0) {
+          otpDigits[idx - 1].focus();
+        } else if (e.key === 'Enter') {
+          verifyAndUnlock();
+        }
+      });
+    });
+
+    function getEnteredPin() {
+      return otpDigits.map((b) => b.value).join('');
     }
 
-    lockBtn.addEventListener('click', () => {
+    async function verifyAndUnlock() {
+      const pin = getEnteredPin();
+      if (pin.length < 4) {
+        pinErrorMsg.textContent = 'Masukkan 6 digit PIN keamanan.';
+        return;
+      }
+      pinErrorMsg.textContent = '';
+      unlockPinBtn.disabled = true;
+      unlockPinBtn.textContent = 'Memverifikasi PIN...';
+
+      try {
+        const getRes = await fetch(API_URL);
+        const getData = await getRes.json();
+        if (getData.ok && Array.isArray(getData.items) && getData.items.length > 0) {
+          catalogItems = getData.items;
+        }
+
+        const postRes = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ pin, items: catalogItems })
+        });
+        const postData = await postRes.json();
+        if (!postData.ok) {
+          pinErrorMsg.textContent = postData.error || 'PIN salah. Coba lagi.';
+          otpDigits.forEach((b) => (b.value = ''));
+          otpDigits[0].focus();
+          unlockPinBtn.disabled = false;
+          unlockPinBtn.textContent = 'Buka Katalog';
+          return;
+        }
+      } catch (_) {
+        // Tetap buka jika offline, akan sinkron saat Save & Publish
+      }
+
+      sessionStorage.setItem(SESSION_KEY, pin);
+      unlockPinBtn.disabled = false;
+      unlockPinBtn.textContent = 'Buka Katalog';
+      openCatalogView();
+    }
+
+    unlockPinBtn.addEventListener('click', verifyAndUnlock);
+    lockSessionBtn.addEventListener('click', () => {
       sessionStorage.removeItem(SESSION_KEY);
       location.reload();
     });
 
-    pinLoginForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const enteredPin = pinInput.value.trim();
-      if (!enteredPin) return;
-
-      loginError.textContent = '';
-      unlockBtn.disabled = true;
-      unlockBtn.textContent = 'Memeriksa PIN...';
-
-      // Verifikasi PIN ke Apps Script sekaligus menyinkronkan data awal
-      if (SHOP_CONFIG.apiUrl && SHOP_CONFIG.apiUrl.startsWith('http')) {
-        try {
-          const getRes = await fetch(SHOP_CONFIG.apiUrl);
-          const getData = await getRes.json();
-          if (getData.ok && Array.isArray(getData.items) && getData.items.length > 0) {
-            catalogItems = getData.items;
-          }
-
-          const checkRes = await fetch(SHOP_CONFIG.apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ pin: enteredPin, items: catalogItems })
-          });
-          const checkData = await checkRes.json();
-          if (!checkData.ok) {
-            loginError.textContent = checkData.error || 'PIN salah. Silakan coba lagi.';
-            unlockBtn.disabled = false;
-            unlockBtn.textContent = 'Buka Katalog';
-            return;
-          }
-        } catch (err) {
-          // Jika jaringan lambat, izinkan masuk dan validasi ulang saat Simpan
-        }
-      }
-
-      sessionStorage.setItem(SESSION_KEY, enteredPin);
-      unlockBtn.disabled = false;
-      unlockBtn.textContent = 'Buka Katalog';
-      showWorkspace();
-    });
-
-    toggleAddBtn.addEventListener('click', () => {
-      addForm.classList.toggle('open');
-    });
-
-    function compressImageFile(file, maxWidth = 480, quality = 0.72) {
-      return new Promise((resolve) => {
-        if (!file) return resolve('assets/images/batik/Cakra Palah.jpeg');
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
+    function openCatalogView() {
+      screenPin.classList.add('hidden');
+      screenEditor.classList.add('hidden');
+      screenCatalog.classList.remove('hidden');
+      lockSessionBtn.classList.remove('hidden');
+      renderCatalogTable();
     }
 
-    function renderAdminList() {
-      listContainer.innerHTML = '';
+    function renderCatalogTable() {
+      productCount.textContent = catalogItems.length;
+      catalogTableBody.innerHTML = '';
+
       catalogItems.forEach((item, idx) => {
-        const card = document.createElement('section');
-        card.className = 'panel-card product-row';
-        card.innerHTML = `
-          <img src="${item.gambar}" alt="${item.nama}" />
-          <div>
-            <strong style="font-size:1.05rem;">${item.nama}</strong>
-            <div class="product-fields">
-              <div class="field-group">
-                <label>Kode SKU</label>
-                <input type="text" data-idx="${idx}" data-field="sku" value="${item.sku}" />
-              </div>
-              <div class="field-group">
-                <label>Harga (Rp)</label>
-                <input type="number" data-idx="${idx}" data-field="harga" value="${item.harga}" step="1000" />
-              </div>
-              <div class="field-group">
-                <label>Status Stok</label>
-                <select data-idx="${idx}" data-field="stok">
-                  <option value="Tersedia" ${item.stok === 'Tersedia' ? 'selected' : ''}>Tersedia</option>
-                  <option value="Stok Menipis" ${item.stok === 'Stok Menipis' ? 'selected' : ''}>Stok Menipis</option>
-                  <option value="Habis" ${item.stok === 'Habis' ? 'selected' : ''}>Habis</option>
-                </select>
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <div class="prod-cell">
+              <img class="prod-thumb" src="${item.gambar}" alt="${item.nama}" />
+              <div>
+                <strong>${item.nama}</strong>
+                <div style="font-size:0.76rem;color:var(--muted);">${item.kategori}</div>
               </div>
             </div>
-          </div>
+          </td>
+          <td>
+            <input type="text" class="inline-input sku" data-idx="${idx}" data-field="sku" value="${item.sku}" />
+          </td>
+          <td>
+            <input type="number" class="inline-input price" data-idx="${idx}" data-field="harga" value="${item.harga}" step="1000" />
+          </td>
+          <td>
+            <select class="inline-select stock" data-idx="${idx}" data-field="stok">
+              <option value="Tersedia" ${item.stok === 'Tersedia' ? 'selected' : ''}>Tersedia</option>
+              <option value="Stok Menipis" ${item.stok === 'Stok Menipis' ? 'selected' : ''}>Stok Menipis</option>
+              <option value="Habis" ${item.stok === 'Habis' ? 'selected' : ''}>Habis</option>
+            </select>
+          </td>
+          <td style="text-align:right;">
+            <button type="button" class="btn" data-edit-idx="${idx}">Edit / Foto</button>
+          </td>
         `;
-        listContainer.appendChild(card);
+        catalogTableBody.appendChild(tr);
       });
 
-      listContainer.querySelectorAll('[data-idx]').forEach((el) => {
+      catalogTableBody.querySelectorAll('[data-idx]').forEach((el) => {
         el.addEventListener('input', () => {
           const i = Number(el.dataset.idx);
-          const field = el.dataset.field;
-          catalogItems[i][field] = field === 'harga' ? Number(el.value) || 0 : el.value;
-          statusText.textContent = 'Ada perubahan belum disimpan.';
+          const f = el.dataset.field;
+          catalogItems[i][f] = f === 'harga' ? Number(el.value) || 0 : el.value;
+          syncStatus.textContent = 'Ada perubahan — klik "Save & Publish" untuk menerbitkan.';
         });
+      });
+
+      catalogTableBody.querySelectorAll('[data-edit-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => openEditorView(Number(btn.dataset.editIdx)));
       });
     }
 
-    document.getElementById('addItemBtn').addEventListener('click', async () => {
-      const nama = document.getElementById('newName').value.trim();
-      const sku = document.getElementById('newSku').value.trim() || 'BZ-NEW-' + (catalogItems.length + 1);
-      if (!nama) return alert('Nama motif batik wajib diisi.');
+    // SCREEN 3: Add / Edit Posting Page
+    function openEditorView(idx) {
+      editingIndex = idx;
+      screenCatalog.classList.add('hidden');
+      screenEditor.classList.remove('hidden');
 
-      statusText.textContent = 'Memproses foto motif baru...';
-      const file = document.getElementById('newImageFile').files[0];
-      const gambar = await compressImageFile(file);
+      const deleteBtn = document.getElementById('deleteItemBtn');
+      if (idx >= 0) {
+        const item = catalogItems[idx];
+        document.getElementById('editorTitle').textContent = 'Edit Produk: ' + item.nama;
+        document.getElementById('editName').value = item.nama;
+        document.getElementById('editCategory').value = item.kategori || 'khas-jugo';
+        document.getElementById('editSku').value = item.sku || '';
+        document.getElementById('editDesc').value = item.deskripsi || '';
+        document.getElementById('editPhilosophy').value = item.filosofi || '';
+        document.getElementById('editPrice').value = item.harga || 175000;
+        document.getElementById('editStock').value = item.stok || 'Tersedia';
+        currentEditorImage = item.gambar || 'assets/images/batik/Cakra Palah.jpeg';
+        deleteBtn.classList.remove('hidden');
+      } else {
+        document.getElementById('editorTitle').textContent = 'Tambah Produk Batik Baru';
+        document.getElementById('editName').value = '';
+        document.getElementById('editCategory').value = 'khas-jugo';
+        document.getElementById('editSku').value = 'BZ-NEW-' + (catalogItems.length + 1);
+        document.getElementById('editDesc').value = '';
+        document.getElementById('editPhilosophy').value = '';
+        document.getElementById('editPrice').value = 175000;
+        document.getElementById('editStock').value = 'Tersedia';
+        currentEditorImage = 'assets/images/batik/Cakra Palah.jpeg';
+        deleteBtn.classList.add('hidden');
+      }
+      document.getElementById('editImgPreview').src = currentEditorImage;
+      document.getElementById('editImgInput').value = '';
+    }
 
-      catalogItems.unshift({
-        id: nama.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4),
-        sku,
-        nama,
-        kategori: document.getElementById('newCategory').value,
-        harga: Number(document.getElementById('newPrice').value) || 175000,
-        stok: document.getElementById('newStock').value,
-        deskripsi: document.getElementById('newDesc').value.trim() || 'Koleksi batik khas Griya Batik Zakia Desa Jugo, Blitar.',
-        filosofi: document.getElementById('newPhilosophy').value.trim() || 'Karya perajin perempuan Desa Jugo, Kecamatan Kesamben, Blitar.',
-        gambar
-      });
+    document.getElementById('openNewPostBtn').addEventListener('click', () => openEditorView(-1));
+    document.getElementById('backToCatalogBtn').addEventListener('click', openCatalogView);
 
-      renderAdminList();
-      addForm.classList.remove('open');
-      statusText.textContent = 'Motif baru ditambahkan. Klik "Simpan Semua Perubahan" untuk menyinkronkan.';
+    // Kompresi otomatis foto saat dipilih
+    document.getElementById('editImgInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 480;
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          currentEditorImage = canvas.toDataURL('image/jpeg', 0.72);
+          document.getElementById('editImgPreview').src = currentEditorImage;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
     });
 
-    async function loadFromSheets() {
-      if (!SHOP_CONFIG.apiUrl || !SHOP_CONFIG.apiUrl.startsWith('http')) return;
+    document.getElementById('deleteItemBtn').addEventListener('click', async () => {
+      if (editingIndex < 0) return;
+      if (!confirm('Hapus motif "' + catalogItems[editingIndex].nama + '" dari katalog?')) return;
+      catalogItems.splice(editingIndex, 1);
+      openCatalogView();
+      await syncToGoogleSheets();
+    });
+
+    document.getElementById('saveProductPostBtn').addEventListener('click', async () => {
+      const nama = document.getElementById('editName').value.trim();
+      if (!nama) return alert('Nama motif batik wajib diisi.');
+
+      const updatedObj = {
+        id: editingIndex >= 0 ? catalogItems[editingIndex].id : nama.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4),
+        sku: document.getElementById('editSku').value.trim() || 'BZ-NEW',
+        nama,
+        kategori: document.getElementById('editCategory').value,
+        harga: Number(document.getElementById('editPrice').value) || 175000,
+        stok: document.getElementById('editStock').value,
+        deskripsi: document.getElementById('editDesc').value.trim() || 'Koleksi batik khas Griya Batik Zakia Desa Jugo, Blitar.',
+        filosofi: document.getElementById('editPhilosophy').value.trim() || 'Karya perajin perempuan Desa Jugo, Kecamatan Kesamben, Blitar.',
+        gambar: currentEditorImage
+      };
+
+      if (editingIndex >= 0) {
+        catalogItems[editingIndex] = updatedObj;
+      } else {
+        catalogItems.unshift(updatedObj);
+      }
+
+      openCatalogView();
+      await syncToGoogleSheets();
+    });
+
+    async function syncToGoogleSheets() {
+      const pin = sessionStorage.getItem(SESSION_KEY);
+      if (!pin) return location.reload();
+
+      const btn = document.getElementById('publishAllBtn');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      syncStatus.textContent = 'Menyimpan ke Google Sheets...';
+
       try {
-        const res = await fetch(SHOP_CONFIG.apiUrl);
-        const data = await res.json();
-        if (data.ok && Array.isArray(data.items) && data.items.length > 0) {
-          catalogItems = data.items;
-          renderAdminList();
-          statusText.textContent = `Terhubung dengan Google Sheets (${catalogItems.length} motif).`;
-        }
-      } catch (_) {}
-    }
-
-    saveAllBtn.addEventListener('click', async () => {
-      const savedPin = sessionStorage.getItem(SESSION_KEY);
-      if (!savedPin) return location.reload();
-
-      saveAllBtn.disabled = true;
-      saveAllBtn.textContent = 'Menyimpan...';
-      statusText.textContent = 'Menyimpan perubahan ke Google Sheets...';
-
-      try {
-        const res = await fetch(SHOP_CONFIG.apiUrl, {
+        const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ pin: savedPin, items: catalogItems })
+          body: JSON.stringify({ pin, items: catalogItems })
         });
-        const result = await res.json();
-        if (result.ok) {
-          statusText.textContent = 'Tersimpan ke Google Sheets (' + new Date().toLocaleTimeString('id-ID') + ')';
+        const data = await res.json();
+        if (data.ok) {
+          syncStatus.textContent = 'Tersimpan & Live (' + new Date().toLocaleTimeString('id-ID') + ')';
         } else {
           sessionStorage.removeItem(SESSION_KEY);
-          alert('Sesi PIN tidak valid: ' + (result.error || 'Silakan masuk ulang.'));
+          alert('Sesi PIN berakhir: ' + (data.error || 'Masuk ulang.'));
           location.reload();
         }
       } catch (err) {
-        statusText.textContent = 'Gagal menyimpan: ' + err.message;
+        syncStatus.textContent = 'Gagal sinkron: ' + err.message;
       } finally {
-        saveAllBtn.disabled = false;
-        saveAllBtn.textContent = 'Simpan Semua Perubahan';
+        btn.disabled = false;
+        btn.textContent = 'Save & Publish';
       }
-    });
+    }
 
-    // Jika sesi PIN sudah aktif di tab ini, langsung buka workspace
+    document.getElementById('publishAllBtn').addEventListener('click', syncToGoogleSheets);
+
+    // Boot: cek sesi PIN
     if (sessionStorage.getItem(SESSION_KEY)) {
-      showWorkspace();
+      openCatalogView();
+      fetch(API_URL)
+        .then((r) => r.json())
+        .then((d) => {
+          if (d.ok && Array.isArray(d.items) && d.items.length > 0) {
+            catalogItems = d.items;
+            renderCatalogTable();
+            syncStatus.textContent = 'Terhubung dengan Google Sheets (' + catalogItems.length + ' produk).';
+          }
+        })
+        .catch(() => {});
+    } else {
+      otpDigits[0].focus();
     }
   </script>
 </body>
