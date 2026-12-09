@@ -4,7 +4,7 @@ const SHOP_CONFIG = {
   instagramUrl: 'https://www.instagram.com/batikzakia/',
   defaultPrice: 175000,
   formattedPrice: 'Rp 175.000',
-  apiUrl: 'PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE'
+  apiUrl: 'https://script.google.com/macros/s/AKfycbwezKCM-Occ0kuSgDksCfOE7oNoK12OUNxbb3-37QWKlVJMy6RISmzhDBTkz_PTkCyh/exec'
 };
 
 const BATIK_PRODUCTS = [
