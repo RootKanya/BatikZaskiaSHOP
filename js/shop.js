@@ -13,7 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const navLinks = document.getElementById('navLinks');
 
-  // Modal elements matching index.html
   const modal = document.getElementById('productModal');
   const closeModalBtn = document.getElementById('prodModalCloseBtn');
   const modalImage = document.getElementById('prodModalImage');
@@ -34,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let activeModalProduct = null;
 
   const CATEGORY_LABELS = {
-    'cakra-palah': 'SERI CAKRA PALAH • IKON BLITAR',
+    'cakra-palah': 'SERI CAKRA PALAH',
     'khas-jugo': 'VARIASI KHAS DESA JUGO',
     'batik-komisi': 'BATIK KOMISI EKSKLUSIF'
   };
@@ -100,6 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const isLow = stokText.toLowerCase() === 'stok menipis';
       const priceLabel = formatRupiah(product.price);
       const waLink = buildWhatsAppUrl(buildOrderMessage(product, 1));
+      const cleanCatLabel = CATEGORY_LABELS[product.category] || 'KOLEKSI BATIK ZAKIA';
 
       const stokBadgeStyle = isOut
         ? 'background:#fee2e2;color:#b91c1c;'
@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="product-badge" style="${stokBadgeStyle}">${stokText}</span>
         </div>
         <div class="product-body">
-          <span class="product-cat">${product.categoryLabel || CATEGORY_LABELS[product.category] || 'KOLEKSI BATIK ZAKIA'} • ${product.sku || ''}</span>
+          <span class="product-cat">${cleanCatLabel} • ${product.sku || ''}</span>
           <h3 class="product-title">${product.name}</h3>
           <p class="product-desc">${product.shortDesc || ''}</p>
           <div class="product-footer">
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <button type="button" class="btn-detail" data-id="${product.id}">Detail</button>
               <a href="${waLink}" target="_blank" rel="noopener" class="btn-buy" ${
                 isOut ? 'style="opacity:0.5;pointer-events:none;"' : ''
-              }>${isOut ? 'Habis' : 'Pesan WA'}</a>
+              }>${isOut ? 'Stok Habis' : 'Pesan Lewat WA'}</a>
             </div>
           </div>
         </div>
@@ -160,13 +160,14 @@ document.addEventListener('DOMContentLoaded', () => {
     activeModalProduct = product;
     const stokText = product.stok || 'Tersedia';
     const isOut = stokText.toLowerCase() === 'habis';
+    const cleanCatLabel = CATEGORY_LABELS[product.category] || 'KOLEKSI BATIK ZAKIA';
 
     if (modalImage) {
       modalImage.src = product.image;
       modalImage.alt = product.name;
     }
     if (modalCategory) {
-      modalCategory.textContent = `${product.categoryLabel || CATEGORY_LABELS[product.category] || 'KOLEKSI BATIK ZAKIA'} • SKU: ${product.sku || '-'}`;
+      modalCategory.textContent = `${cleanCatLabel} • SKU: ${product.sku || '-'}`;
     }
     if (modalTitle) {
       modalTitle.textContent = product.name;
@@ -190,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
       prodWaBtn.style.pointerEvents = isOut ? 'none' : 'auto';
       prodWaBtn.textContent = isOut
         ? 'Stok Habis'
-        : 'Pesan via WhatsApp (+62 857-9127-9747)';
+        : 'Pesan Lewat WA (+62 857-9127-9747)';
     }
 
     refreshModalOrderState();
@@ -263,7 +264,7 @@ document.addEventListener('DOMContentLoaded', () => {
             stok: live.stok || base.stok || 'Tersedia',
             name: live.nama || base.name || 'Batik Zakia',
             category: cat,
-            categoryLabel: CATEGORY_LABELS[cat] || base.categoryLabel || 'KOLEKSI BATIK ZAKIA',
+            categoryLabel: CATEGORY_LABELS[cat] || 'KOLEKSI BATIK ZAKIA',
             price: priceNum,
             priceLabel: formatRupiah(priceNum),
             image: live.gambar || base.image || 'assets/images/batik/Cakra Palah.jpeg',
