@@ -3,346 +3,286 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Admin Katalog — KarKlu × Batik Zakia</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
-    rel="stylesheet"
-  />
+  <link rel="stylesheet" href="css/style.css" />
   <style>
-    :root {
-      --bg-black: #111111;
-      --bg-light: #f4f3ef;
-      --tedx-red: #e62b1e;
-      --tedx-red-hover: #c82216;
-      --text-dark: #161616;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg-light);
-      color: var(--text-dark);
-      padding-bottom: 96px;
-    }
-    .admin-header {
-      background-color: var(--bg-black);
-      color: #ffffff;
-      padding: 20px 0;
-      border-bottom: 3px solid var(--tedx-red);
-    }
-    .container {
-      width: min(960px, 92%);
-      margin: 0 auto;
-    }
-    .header-flex {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .admin-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 800;
-    }
-    .admin-title span { color: var(--tedx-red); }
-    .admin-sub { font-size: 0.85rem; color: #bbbbbb; margin-top: 2px; }
-    .back-link {
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      border: 1px solid rgba(255,255,255,0.25);
-      padding: 8px 16px;
-      border-radius: 999px;
-    }
-    .back-link:hover { border-color: var(--tedx-red); color: var(--tedx-red); }
-
-    .pin-banner {
-      background: #ffffff;
-      border: 1px solid #e0ded7;
-      border-radius: 16px;
-      padding: 18px 20px;
-      margin: 24px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
-    }
-    .pin-banner label {
-      font-weight: 700;
-      font-size: 0.95rem;
-      display: block;
-    }
-    .pin-banner small { color: #666666; font-size: 0.8rem; }
-    .pin-input {
-      padding: 10px 14px;
-      border: 1.5px solid #cccccc;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 700;
-      width: 180px;
-      letter-spacing: 0.15em;
-    }
-
-    .admin-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .admin-card {
-      background: #ffffff;
-      border: 1px solid #e0ded7;
-      border-radius: 16px;
-      padding: 16px;
-      display: grid;
-      grid-template-columns: 96px 1fr;
-      gap: 16px;
-      align-items: center;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
-    }
-    .admin-card img {
-      width: 96px;
-      height: 96px;
-      object-fit: cover;
-      border-radius: 12px;
-      background: #181818;
-    }
-    .admin-item-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 1.05rem;
-      margin-bottom: 10px;
-    }
-    .fields-row {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr 1fr;
-      gap: 12px;
-    }
-    .field-group label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #555555;
-      margin-bottom: 4px;
-    }
-    .field-group input,
-    .field-group select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid #d5d3cc;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      background: #faf9f6;
-    }
-    .field-group input:focus,
-    .field-group select:focus {
-      outline: none;
-      border-color: var(--tedx-red);
-      background: #ffffff;
-    }
-
-    .save-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #111111;
-      border-top: 1px solid rgba(255,255,255,0.14);
-      padding: 14px 20px;
-      z-index: 100;
-    }
-    .save-bar-inner {
-      width: min(960px, 92%);
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .status-text {
-      color: #e5e5e5;
-      font-size: 0.88rem;
-      font-weight: 500;
-    }
-    .btn-save {
-      background: var(--tedx-red);
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 13px 28px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 0.98rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-save:hover { background: var(--tedx-red-hover); }
-    .btn-save:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    @media (max-width: 680px) {
-      .admin-card { grid-template-columns: 1fr; }
-      .admin-card img { width: 100%; height: 160px; }
-      .fields-row { grid-template-columns: 1fr; }
-    }
+    body { background: #f4f2ee; color: #1c1917; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding-bottom: 92px; }
+    .admin-topbar { background: #141210; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d92b2b; }
+    .admin-topbar h1 { font-size: 1.15rem; margin: 0; letter-spacing: 0.5px; }
+    .admin-topbar h1 span { color: #ef4444; }
+    .admin-topbar p { margin: 4px 0 0; font-size: 0.8rem; color: #a8a29e; }
+    .btn-back { color: #fff; text-decoration: none; border: 1px solid #44403c; padding: 8px 14px; border-radius: 999px; font-size: 0.85rem; }
+    .admin-container { max-width: 1020px; margin: 24px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
+    .panel-card { background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .pin-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .pin-row input { padding: 10px 14px; border: 1.5px solid #d6d3d1; border-radius: 10px; font-size: 1rem; width: 220px; }
+    .add-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .add-form { display: none; margin-top: 16px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .add-form.open { display: grid; }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-group label { font-size: 0.78rem; font-weight: 600; color: #57534e; }
+    .field-group input, .field-group select, .field-group textarea { padding: 9px 12px; border: 1px solid #d6d3d1; border-radius: 10px; font-size: 0.92rem; font-family: inherit; }
+    .product-row { display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: center; }
+    .product-row img { width: 92px; height: 92px; object-fit: cover; border-radius: 12px; border: 1px solid #e7e5e4; }
+    .product-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 8px; }
+    .btn-primary { background: #dc2626; color: #fff; border: none; padding: 11px 20px; border-radius: 999px; font-weight: 600; cursor: pointer; font-size: 0.92rem; }
+    .btn-secondary { background: #1c1917; color: #fff; border: none; padding: 9px 16px; border-radius: 999px; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
+    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #141210; color: #e7e5e4; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; z-index: 50; }
+    @media (max-width: 600px) { .product-row { grid-template-columns: 72px 1fr; } .product-row img { width: 72px; height: 72px; } }
   </style>
 </head>
 <body>
-  <header class="admin-header">
-    <div class="container header-flex">
-      <div>
-        <div class="admin-title"><span>ADMIN</span> KARKLU × BATIK ZAKIA</div>
-        <div class="admin-sub">Pengaturan Kode SKU, Harga, dan Ketersediaan Stok Katalog</div>
-      </div>
-      <a href="index.html" class="back-link">&larr; Lihat Halaman Pembeli</a>
+  <header class="admin-topbar">
+    <div>
+      <h1><span>ADMIN</span> KARKLU × BATIK ZAKIA</h1>
+      <p>Pengaturan Kode SKU, Harga, dan Ketersediaan Stok Katalog</p>
     </div>
+    <a href="index.html" class="btn-back">← Lihat Halaman Pembeli</a>
   </header>
 
-  <main class="container">
-    <div class="pin-banner">
+  <main class="admin-container">
+    <!-- PIN Card -->
+    <section class="panel-card pin-row">
       <div>
-        <label for="adminPinInput">PIN Keamanan Admin</label>
-        <small>Masukkan PIN sebelum menekan tombol Simpan Perubahan</small>
+        <strong>PIN Keamanan Admin</strong>
+        <div style="font-size:0.82rem;color:#78716c;margin-top:2px;">Masukkan PIN sebelum menekan tombol Simpan Perubahan</div>
       </div>
-      <input type="password" id="adminPinInput" class="pin-input" placeholder="••••••" inputmode="numeric" />
-    </div>
+      <input type="password" id="adminPin" placeholder="Masukkan PIN (contoh: 123456)" />
+    </section>
 
-    <div id="adminProductList" class="admin-list"></div>
+    <!-- Tambah Motif Batik Baru -->
+    <section class="panel-card">
+      <div class="add-header" id="toggleAddBtn">
+        <div>
+          <strong>+ Tambah Motif Batik Baru</strong>
+          <div style="font-size:0.82rem;color:#78716c;margin-top:2px;">Klik untuk menambah produk baru beserta foto kain ke katalog</div>
+        </div>
+        <button type="button" class="btn-secondary">Buka Form</button>
+      </div>
+
+      <div class="add-form" id="addProductForm">
+        <div class="field-group">
+          <label>Kode SKU Baru</label>
+          <input type="text" id="newSku" placeholder="Contoh: BZ-JG-04" />
+        </div>
+        <div class="field-group">
+          <label>Nama Motif Batik</label>
+          <input type="text" id="newName" placeholder="Contoh: Batik Sekar Jagad Blitar" />
+        </div>
+        <div class="field-group">
+          <label>Kategori Seri</label>
+          <select id="newCategory">
+            <option value="cakra-palah">Seri Cakra Palah</option>
+            <option value="khas-jugo" selected>Variasi Khas Desa Jugo</option>
+            <option value="batik-komisi">Batik Komisi Eksklusif</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Harga Kain (Rp)</label>
+          <input type="number" id="newPrice" value="175000" step="1000" />
+        </div>
+        <div class="field-group">
+          <label>Status Stok</label>
+          <select id="newStock">
+            <option value="Tersedia">Tersedia</option>
+            <option value="Stok Menipis">Stok Menipis</option>
+            <option value="Habis">Habis</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Foto Kain Batik (Otomatis Dikompres)</label>
+          <input type="file" id="newImageFile" accept="image/*" />
+        </div>
+        <div class="field-group" style="grid-column: 1 / -1;">
+          <label>Deskripsi Singkat</label>
+          <input type="text" id="newDesc" placeholder="Deskripsi motif, ukuran ± 200 cm × 115 cm, bahan katun primisima..." />
+        </div>
+        <div class="field-group" style="grid-column: 1 / -1;">
+          <label>Filosofi Motif</label>
+          <textarea id="newPhilosophy" rows="2" placeholder="Makna filosofis motif batik karya perajin Desa Jugo..."></textarea>
+        </div>
+        <div style="grid-column: 1 / -1; display:flex; justify-content:flex-end;">
+          <button type="button" class="btn-secondary" id="addItemBtn">+ Masukkan ke Daftar Katalog</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daftar Produk -->
+    <div id="adminProductList" style="display:flex;flex-direction:column;gap:14px;"></div>
   </main>
 
-  <div class="save-bar">
-    <div class="save-bar-inner">
-      <span id="saveStatus" class="status-text">Memuat data katalog...</span>
-      <button type="button" id="saveAllBtn" class="btn-save">Simpan Perubahan</button>
-    </div>
-  </div>
+  <footer class="bottom-bar">
+    <span id="statusText" style="font-size:0.88rem;">Siap menyinkronkan katalog...</span>
+    <button type="button" class="btn-primary" id="saveAllBtn">Simpan Perubahan</button>
+  </footer>
 
   <script src="js/products.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', async () => {
-      const listEl = document.getElementById('adminProductList');
-      const statusEl = document.getElementById('saveStatus');
-      const saveBtn = document.getElementById('saveAllBtn');
-      const pinInput = document.getElementById('adminPinInput');
+    const listContainer = document.getElementById('adminProductList');
+    const statusText = document.getElementById('statusText');
+    const addForm = document.getElementById('addProductForm');
+    const toggleAddBtn = document.getElementById('toggleAddBtn');
 
-      let items = BATIK_PRODUCTS.map((p) => ({
-        id: p.id,
-        sku: p.sku || '',
-        nama: p.name,
-        harga: p.price,
-        stok: p.stok || 'Tersedia',
-        image: p.image
-      }));
+    let catalogItems = BATIK_PRODUCTS.map((p) => ({
+      id: p.id,
+      sku: p.sku || '',
+      nama: p.name,
+      kategori: p.category || 'khas-jugo',
+      harga: Number(p.price) || 175000,
+      stok: p.stok || 'Tersedia',
+      deskripsi: p.shortDesc || '',
+      filosofi: p.philosophy || '',
+      gambar: p.image || 'assets/images/batik/Cakra Palah.jpeg'
+    }));
 
-      if (SHOP_CONFIG.apiUrl && SHOP_CONFIG.apiUrl.startsWith('http')) {
-        try {
-          const res = await fetch(SHOP_CONFIG.apiUrl);
-          const data = await res.json();
-          if (data.ok && Array.isArray(data.items) && data.items.length > 0) {
-            const map = new Map(data.items.map((row) => [row.id, row]));
-            items = items.map((item) => {
-              const live = map.get(item.id);
-              return live
-                ? {
-                    ...item,
-                    sku: live.sku || item.sku,
-                    harga: Number(live.harga) || item.harga,
-                    stok: live.stok || item.stok
-                  }
-                : item;
-            });
-          }
-          statusEl.textContent = 'Terhubung dengan Google Sheets.';
-        } catch (err) {
-          statusEl.textContent = 'Mode offline (menggunakan data bawaan).';
-        }
-      } else {
-        statusEl.textContent = 'Tempel URL Google Apps Script di js/products.js untuk mengaktifkan sinkronisasi.';
-      }
+    toggleAddBtn.addEventListener('click', () => {
+      addForm.classList.toggle('open');
+    });
 
-      function renderAdminCards() {
-        listEl.innerHTML = '';
-        items.forEach((item, idx) => {
-          const card = document.createElement('div');
-          card.className = 'admin-card';
-          card.innerHTML = `
-            <img src="${item.image}" alt="${item.nama}" />
-            <div>
-              <div class="admin-item-name">${item.nama}</div>
-              <div class="fields-row">
-                <div class="field-group">
-                  <label>Kode SKU</label>
-                  <input type="text" data-idx="${idx}" data-field="sku" value="${item.sku}" />
-                </div>
-                <div class="field-group">
-                  <label>Harga (Rp)</label>
-                  <input type="number" step="1000" min="0" data-idx="${idx}" data-field="harga" value="${item.harga}" />
-                </div>
-                <div class="field-group">
-                  <label>Status Stok</label>
-                  <select data-idx="${idx}" data-field="stok">
-                    <option value="Tersedia" ${item.stok === 'Tersedia' ? 'selected' : ''}>Tersedia</option>
-                    <option value="Stok Menipis" ${item.stok === 'Stok Menipis' ? 'selected' : ''}>Stok Menipis</option>
-                    <option value="Habis" ${item.stok === 'Habis' ? 'selected' : ''}>Habis</option>
-                  </select>
-                </div>
+    function compressImageFile(file, maxWidth = 480, quality = 0.72) {
+      return new Promise((resolve) => {
+        if (!file) return resolve('assets/images/batik/Cakra Palah.jpeg');
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderAdminList() {
+      listContainer.innerHTML = '';
+      catalogItems.forEach((item, idx) => {
+        const card = document.createElement('section');
+        card.className = 'panel-card product-row';
+        card.innerHTML = `
+          <img src="${item.gambar}" alt="${item.nama}" />
+          <div>
+            <strong style="font-size:1.05rem;">${item.nama}</strong>
+            <div class="product-fields">
+              <div class="field-group">
+                <label>Kode SKU</label>
+                <input type="text" data-idx="${idx}" data-field="sku" value="${item.sku}" />
+              </div>
+              <div class="field-group">
+                <label>Harga (Rp)</label>
+                <input type="number" data-idx="${idx}" data-field="harga" value="${item.harga}" step="1000" />
+              </div>
+              <div class="field-group">
+                <label>Status Stok</label>
+                <select data-idx="${idx}" data-field="stok">
+                  <option value="Tersedia" ${item.stok === 'Tersedia' ? 'selected' : ''}>Tersedia</option>
+                  <option value="Stok Menipis" ${item.stok === 'Stok Menipis' ? 'selected' : ''}>Stok Menipis</option>
+                  <option value="Habis" ${item.stok === 'Habis' ? 'selected' : ''}>Habis</option>
+                </select>
               </div>
             </div>
-          `;
-          listEl.appendChild(card);
-        });
+          </div>
+        `;
+        listContainer.appendChild(card);
+      });
 
-        listEl.querySelectorAll('input, select').forEach((el) => {
-          el.addEventListener('input', (e) => {
-            const idx = Number(e.target.dataset.idx);
-            const field = e.target.dataset.field;
-            items[idx][field] = field === 'harga' ? Number(e.target.value) : e.target.value;
-          });
+      listContainer.querySelectorAll('[data-idx]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const i = Number(el.dataset.idx);
+          const field = el.dataset.field;
+          catalogItems[i][field] = field === 'harga' ? Number(el.value) || 0 : el.value;
         });
+      });
+    }
+
+    document.getElementById('addItemBtn').addEventListener('click', async () => {
+      const nama = document.getElementById('newName').value.trim();
+      const sku = document.getElementById('newSku').value.trim() || 'BZ-NEW-' + (catalogItems.length + 1);
+      if (!nama) return alert('Nama motif batik wajib diisi.');
+
+      statusText.textContent = 'Memproses foto motif baru...';
+      const file = document.getElementById('newImageFile').files[0];
+      const gambar = await compressImageFile(file);
+
+      catalogItems.unshift({
+        id: nama.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4),
+        sku,
+        nama,
+        kategori: document.getElementById('newCategory').value,
+        harga: Number(document.getElementById('newPrice').value) || 175000,
+        stok: document.getElementById('newStock').value,
+        deskripsi: document.getElementById('newDesc').value.trim() || 'Koleksi batik khas Griya Batik Zakia Desa Jugo, Blitar.',
+        filosofi: document.getElementById('newPhilosophy').value.trim() || 'Karya perajin perempuan Desa Jugo, Kecamatan Kesamben, Blitar.',
+        gambar
+      });
+
+      renderAdminList();
+      addForm.classList.remove('open');
+      statusText.textContent = 'Motif baru ditambahkan ke daftar. Klik "Simpan Perubahan" untuk menyimpan ke Google Sheets.';
+    });
+
+    async function loadFromSheets() {
+      if (!SHOP_CONFIG.apiUrl || !SHOP_CONFIG.apiUrl.startsWith('http')) {
+        statusText.textContent = 'Mode lokal (URL Apps Script belum terpasang).';
+        return;
+      }
+      statusText.textContent = 'Menyinkronkan dengan Google Sheets...';
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
+      try {
+        const res = await fetch(SHOP_CONFIG.apiUrl, { signal: controller.signal });
+        clearTimeout(timeoutId);
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.items) && data.items.length > 0) {
+          catalogItems = data.items;
+          renderAdminList();
+          statusText.textContent = `Terhubung dengan Google Sheets (${catalogItems.length} motif).`;
+        } else {
+          statusText.textContent = 'Google Sheet masih kosong — klik "Simpan Perubahan" untuk mengisi 10 motif awal.';
+        }
+      } catch (err) {
+        statusText.textContent = 'Menggunakan data katalog bawaan (klik "Simpan Perubahan" untuk sinkronisasi ke Sheets).';
+      }
+    }
+
+    document.getElementById('saveAllBtn').addEventListener('click', async () => {
+      const pin = document.getElementById('adminPin').value.trim();
+      if (!pin) return alert('Masukkan PIN Keamanan Admin terlebih dahulu.');
+      if (!SHOP_CONFIG.apiUrl || !SHOP_CONFIG.apiUrl.startsWith('http')) {
+        return alert('URL Google Apps Script belum dipasang di js/products.js.');
       }
 
-      renderAdminCards();
-
-      saveBtn.addEventListener('click', async () => {
-        const pin = pinInput.value.trim();
-        if (!pin) {
-          alert('Silakan masukkan PIN Admin terlebih dahulu.');
-          pinInput.focus();
-          return;
+      statusText.textContent = 'Menyimpan perubahan ke Google Sheets...';
+      try {
+        const res = await fetch(SHOP_CONFIG.apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ pin, items: catalogItems })
+        });
+        const result = await res.json();
+        if (result.ok) {
+          statusText.textContent = 'Berhasil disimpan ke Google Sheets! (' + new Date().toLocaleTimeString('id-ID') + ')';
+          alert('Perubahan katalog berhasil disimpan!');
+        } else {
+          statusText.textContent = 'Gagal menyimpan: ' + (result.error || 'PIN salah');
+          alert('Gagal menyimpan: ' + (result.error || 'Periksa kembali PIN Anda.'));
         }
-        if (!SHOP_CONFIG.apiUrl || !SHOP_CONFIG.apiUrl.startsWith('http')) {
-          alert('URL Google Apps Script belum dipasang di js/products.js.');
-          return;
-        }
-
-        saveBtn.disabled = true;
-        statusEl.textContent = 'Menyimpan ke Google Sheets...';
-
-        try {
-          const res = await fetch(SHOP_CONFIG.apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ pin, items })
-          });
-          const result = await res.json();
-          if (result.ok) {
-            statusEl.textContent = 'Berhasil disimpan! Katalog pembeli & Google Sheet sudah terbarui.';
-          } else {
-            statusEl.textContent = 'Gagal: ' + (result.error || 'Periksa PIN Anda.');
-          }
-        } catch (err) {
-          statusEl.textContent = 'Terjadi kesalahan jaringan saat menyimpan.';
-        } finally {
-          saveBtn.disabled = false;
-        }
-      });
+      } catch (err) {
+        statusText.textContent = 'Terjadi gangguan jaringan saat menyimpan.';
+        alert('Gagal terhubung ke Google Sheets: ' + err.message);
+      }
     });
+
+    // Render 10 produk bawaan seketika tanpa menunggu jaringan
+    renderAdminList();
+    loadFromSheets();
   </script>
 </body>
 </html>
