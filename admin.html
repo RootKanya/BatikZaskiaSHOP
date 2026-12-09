@@ -284,9 +284,7 @@
     </div>
   </header>
 
-  <!-- =========================================================
-       SCREEN 1: 6-BOX PIN LOGIN (SEPERTI GAMBAR 2)
-       ========================================================= -->
+  <!-- SCREEN 1: 6-BOX PIN LOGIN -->
   <section id="screenPin" class="pin-screen">
     <div class="pin-box-card">
       <div class="pin-icon">🔐</div>
@@ -309,9 +307,7 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       SCREEN 2: TABEL KATALOG PRODUK (SEPERTI GAMBAR 3)
-       ========================================================= -->
+  <!-- SCREEN 2: TABEL KATALOG PRODUK -->
   <main id="screenCatalog" class="container hidden">
     <div class="page-header">
       <div>
@@ -340,9 +336,7 @@
     </div>
   </main>
 
-  <!-- =========================================================
-       SCREEN 3: HALAMAN POSTING / EDIT PRODUK + FOTO
-       ========================================================= -->
+  <!-- SCREEN 3: HALAMAN POSTING / EDIT PRODUK + FOTO -->
   <section id="screenEditor" class="hidden">
     <div class="editor-topbar">
       <div style="display:flex;align-items:center;gap:12px;">
@@ -423,7 +417,7 @@
         </div>
       </div>
 
-      <!-- Sidebar Navigasi ala Shopee -->
+      <!-- Sidebar Navigasi -->
       <aside class="side-nav">
         <a href="#sec-images" class="active">Foto Produk</a>
         <a href="#sec-basic">Informasi Dasar</a>
@@ -434,8 +428,11 @@
 
   <script src="js/products.js"></script>
   <script>
-    // Fallback bawaan agar daftar produk TIDAK PERNAH kosong
-    const FALLBACK_API_URL = 'https://script.google.com/macros/s/AKfycbwezKCM-Occ0kuSgDksCfOE7oNoK12OUNxbb3-37QWKlVJMy6RISmzhDBTkz_PTkCyh/exec';
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwezKCM-Occ0kuSgDksCfOE7oNoK12OUNxbb3-37QWKlVJMy6RISmzhDBTkz_PTkCyh/exec';
+    const API_URL = (typeof SHOP_CONFIG !== 'undefined' && SHOP_CONFIG.apiUrl && SHOP_CONFIG.apiUrl.startsWith('http'))
+      ? SHOP_CONFIG.apiUrl
+      : WEB_APP_URL;
+
     const FALLBACK_PRODUCTS = [
       { id: 'cakra-palah', sku: 'BZ-CP-01', nama: 'Batik Cakra Palah', kategori: 'cakra-palah', harga: 175000, stok: 'Tersedia', deskripsi: 'Motif ikonik khas Kabupaten Blitar yang terinspirasi dari ornamen sakral Candi Palah.', filosofi: 'Identitas utama batik Blitar yang mengangkat filosofi keseimbangan semesta.', gambar: 'assets/images/batik/Cakra Palah.jpeg' },
       { id: 'cakra-palah-remukan', sku: 'BZ-CP-02', nama: 'Batik Cakra Palah Remukan', kategori: 'cakra-palah', harga: 175000, stok: 'Tersedia', deskripsi: 'Perpaduan motif klasik Cakra Palah dengan efek retakan malam (remukan).', filosofi: 'Tekstur remukan melambangkan ketangguhan dan keindahan.', gambar: 'assets/images/batik/Cakra Palah Remukan.jpeg' },
@@ -449,7 +446,6 @@
       { id: 'batik-komisi-iphi-2', sku: 'BZ-KM-03', nama: 'Batik Komisi — Motif IPHI (Varian II)', kategori: 'batik-komisi', harga: 175000, stok: 'Tersedia', deskripsi: 'Varian warna alternatif Motif IPHI.', filosofi: 'Palet warna teduh dan berwibawa untuk seragam IPHI.', gambar: 'assets/images/batik/Batik Komisi – Motif IPHI (2).jpeg' }
     ];
 
-    const API_URL = (typeof SHOP_CONFIG !== 'undefined' && SHOP_CONFIG.apiUrl) ? SHOP_CONFIG.apiUrl : FALLBACK_API_URL;
     let catalogItems = (typeof BATIK_PRODUCTS !== 'undefined' && Array.isArray(BATIK_PRODUCTS) && BATIK_PRODUCTS.length > 0)
       ? BATIK_PRODUCTS.map((p) => ({
           id: p.id,
@@ -465,10 +461,9 @@
       : [...FALLBACK_PRODUCTS];
 
     const SESSION_KEY = 'bz_admin_pin_v3';
-    let editingIndex = -1; // -1 = produk baru
+    let editingIndex = -1;
     let currentEditorImage = 'assets/images/batik/Cakra Palah.jpeg';
 
-    // Elements
     const screenPin = document.getElementById('screenPin');
     const screenCatalog = document.getElementById('screenCatalog');
     const screenEditor = document.getElementById('screenEditor');
@@ -480,7 +475,6 @@
     const catalogTableBody = document.getElementById('catalogTableBody');
     const productCount = document.getElementById('productCount');
 
-    // 6-box PIN auto-advance & backspace navigation
     otpDigits.forEach((box, idx) => {
       box.addEventListener('input', () => {
         box.value = box.value.replace(/\D/g, '').slice(0, 1);
@@ -536,7 +530,7 @@
           return;
         }
       } catch (_) {
-        // Tetap buka jika offline, akan sinkron saat Save & Publish
+        // Tetap lanjut jika offline, akan sinkron saat Save & Publish
       }
 
       sessionStorage.setItem(SESSION_KEY, pin);
@@ -609,7 +603,6 @@
       });
     }
 
-    // SCREEN 3: Add / Edit Posting Page
     function openEditorView(idx) {
       editingIndex = idx;
       screenCatalog.classList.add('hidden');
@@ -647,7 +640,6 @@
     document.getElementById('openNewPostBtn').addEventListener('click', () => openEditorView(-1));
     document.getElementById('backToCatalogBtn').addEventListener('click', openCatalogView);
 
-    // Kompresi otomatis foto saat dipilih
     document.getElementById('editImgInput').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -736,7 +728,6 @@
 
     document.getElementById('publishAllBtn').addEventListener('click', syncToGoogleSheets);
 
-    // Boot: cek sesi PIN
     if (sessionStorage.getItem(SESSION_KEY)) {
       openCatalogView();
       fetch(API_URL)
