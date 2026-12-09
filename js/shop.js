@@ -1,3 +1,33 @@
+async function syncLiveCatalog() {
+    if (
+      typeof SHOP_CONFIG === 'undefined' ||
+      !SHOP_CONFIG.apiUrl ||
+      !SHOP_CONFIG.apiUrl.startsWith('http')
+    ) {
+      return;
+    }
+    try {
+      const res = await fetch(SHOP_CONFIG.apiUrl);
+      const data = await res.json();
+      if (data.ok && Array.isArray(data.items)) {
+        const liveMap = new Map(data.items.map((row) => [row.id, row]));
+        BATIK_PRODUCTS.forEach((prod) => {
+          const live = liveMap.get(prod.id);
+          if (live) {
+            if (live.sku) prod.sku = live.sku;
+            if (live.harga) {
+              prod.price = Number(live.harga);
+              prod.priceLabel = formatRupiah(prod.price);
+            }
+            if (live.stok) prod.stok = live.stok;
+          }
+        });
+      }
+    } catch (_) {
+      // Tetap gunakan data bawaan jika offline
+    }
+  }
+  
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Mobile Nav Toggle
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');

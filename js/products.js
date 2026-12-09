@@ -3,12 +3,15 @@ const SHOP_CONFIG = {
   whatsappDisplay: '+62 857-9127-9747',
   instagramUrl: 'https://www.instagram.com/batikzakia/',
   defaultPrice: 175000,
-  formattedPrice: 'Rp 175.000'
+  formattedPrice: 'Rp 175.000',
+  apiUrl: 'PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE'
 };
 
 const BATIK_PRODUCTS = [
   {
     id: 'cakra-palah',
+    sku: 'BZ-CP-01',
+    stok: 'Tersedia',
     name: 'Batik Cakra Palah',
     category: 'cakra-palah',
     categoryLabel: 'SERI CAKRA PALAH • IKON BLITAR',
@@ -22,6 +25,8 @@ const BATIK_PRODUCTS = [
   },
   {
     id: 'cakra-palah-remukan',
+    sku: 'BZ-CP-02',
+    stok: 'Tersedia',
     name: 'Batik Cakra Palah Remukan',
     category: 'cakra-palah',
     categoryLabel: 'SERI CAKRA PALAH • TEKSTUR REMUKAN',
@@ -35,6 +40,8 @@ const BATIK_PRODUCTS = [
   },
   {
     id: 'koi-cakra-palah',
+    sku: 'BZ-CP-03',
+    stok: 'Tersedia',
     name: 'Batik Koi Cakra Palah',
     category: 'cakra-palah',
     categoryLabel: 'SERI CAKRA PALAH • HARMONI ALAM',
@@ -48,6 +55,8 @@ const BATIK_PRODUCTS = [
   },
   {
     id: 'laba-laba-cakra-palah',
+    sku: 'BZ-CP-04',
+    stok: 'Tersedia',
     name: 'Batik Laba-Laba Cakra Palah',
     category: 'cakra-palah',
     categoryLabel: 'SERI CAKRA PALAH • JARING KEHIDUPAN',
@@ -61,6 +70,8 @@ const BATIK_PRODUCTS = [
   },
   {
     id: 'sajugo',
+    sku: 'BZ-JG-01',
+    stok: 'Tersedia',
     name: 'Batik Sajugo (Khas Desa Jugo)',
     category: 'khas-jugo',
     categoryLabel: 'VARIASI KHAS DESA JUGO',
@@ -74,6 +85,8 @@ const BATIK_PRODUCTS = [
   },
   {
     id: 'sinabdo',
+    sku: 'BZ-JG-02',
+    stok: 'Tersedia',
     name: 'Batik Sinabdo',
     category: 'khas-jugo',
     categoryLabel: 'VARIASI KHAS DESA JUGO',
@@ -87,6 +100,8 @@ const BATIK_PRODUCTS = [
   },
   {
     id: 'kuda-lumping',
+    sku: 'BZ-JG-03',
+    stok: 'Tersedia',
     name: 'Batik Kuda Lumping',
     category: 'khas-jugo',
     categoryLabel: 'VARIASI KHAS DESA JUGO • SENI RAKYAT',
@@ -100,6 +115,8 @@ const BATIK_PRODUCTS = [
   },
   {
     id: 'batik-komisi-burung-enggang',
+    sku: 'BZ-KM-01',
+    stok: 'Tersedia',
     name: 'Batik Komisi — Burung Enggang',
     category: 'batik-komisi',
     categoryLabel: 'BATIK KOMISI EKSKLUSIF',
@@ -113,6 +130,8 @@ const BATIK_PRODUCTS = [
   },
   {
     id: 'batik-komisi-iphi-1',
+    sku: 'BZ-KM-02',
+    stok: 'Tersedia',
     name: 'Batik Komisi — Motif IPHI (Varian I)',
     category: 'batik-komisi',
     categoryLabel: 'BATIK KOMISI ORGANISASI',
@@ -126,6 +145,8 @@ const BATIK_PRODUCTS = [
   },
   {
     id: 'batik-komisi-iphi-2',
+    sku: 'BZ-KM-03',
+    stok: 'Tersedia',
     name: 'Batik Komisi — Motif IPHI (Varian II)',
     category: 'batik-komisi',
     categoryLabel: 'BATIK KOMISI ORGANISASI',
