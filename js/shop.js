@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const card = document.createElement('article');
       card.className = 'product-card';
       card.innerHTML = `
-        <div class="product-img-wrap" data-id="${product.id}" style="cursor:pointer;">
+        <div class="product-thumb" data-id="${product.id}" style="cursor:pointer;">
           <img src="${product.image}" alt="${product.name}" loading="lazy" />
           <span class="product-badge" style="${stokBadgeStyle}">${stokText}</span>
         </div>

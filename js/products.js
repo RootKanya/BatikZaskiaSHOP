@@ -1,204 +1,149 @@
-function formatRupiah(amount) {
-  return 'Rp ' + Number(amount || 0).toLocaleString('id-ID');
-}
+const SHOP_CONFIG = {
+  whatsappNumber: '6285791279747',
+  instagramUrl: 'https://www.instagram.com/batikzakia/',
+  shopName: 'Griya Batik Zakia',
+  apiUrl: 'https://script.google.com/macros/s/AKfycbwezKCM-Occ0kuSgDksCfOE7oNoK12OUNxbb3-37QWKlVJMy6RISmzhDBTkz_PTkCyh/exec'
+};
 
-document.addEventListener('DOMContentLoaded', () => {
-  const gridEl = document.getElementById('productGrid');
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const modal = document.getElementById('productModal');
-  const modalBody = document.getElementById('modalBody');
-  const closeModalBtn = document.getElementById('closeModalBtn');
-
-  let currentFilter = 'all';
-
-  const CATEGORY_LABELS = {
-    'cakra-palah': 'SERI CAKRA PALAH • IKON BLITAR',
-    'khas-jugo': 'VARIASI KHAS DESA JUGO',
-    'batik-komisi': 'BATIK KOMISI EKSKLUSIF'
-  };
-
-  function buildOrderMessage(product, qty) {
-    const total = formatRupiah(product.price * qty);
-    return (
-      `Halo Griya Batik Zakia, saya ingin memesan produk berikut:\n` +
-      `• Motif: ${product.name} (${product.sku || '-'})\n` +
-      `• Harga Satuan: ${product.priceLabel}\n` +
-      `• Jumlah: ${qty} lembar\n` +
-      `• Estimasi Total: ${total}\n\n` +
-      `Mohon informasi ketersediaan stok dan pengiriman. Terima kasih.`
-    );
+const BATIK_PRODUCTS = [
+  {
+    id: 'cakra-palah',
+    sku: 'BZ-CP-01',
+    stok: 'Tersedia',
+    name: 'Batik Cakra Palah',
+    category: 'cakra-palah',
+    categoryLabel: 'SERI CAKRA PALAH • IKON BLITAR',
+    price: 175000,
+    priceLabel: 'Rp 175.000',
+    image: 'assets/images/batik/Cakra Palah.jpeg',
+    shortDesc: 'Motif ikonik khas Kabupaten Blitar yang terinspirasi dari ornamen sakral Candi Palah.',
+    philosophy: 'Identitas utama batik Blitar yang mengangkat filosofi keseimbangan semesta dan warisan sejarah Candi Penataran.',
+    specs: 'Ukuran ± 200 cm × 115 cm • Bahan Katun Primisima Halus • Produksi Griya Batik Zakia'
+  },
+  {
+    id: 'cakra-palah-remukan',
+    sku: 'BZ-CP-02',
+    stok: 'Tersedia',
+    name: 'Batik Cakra Palah Remukan',
+    category: 'cakra-palah',
+    categoryLabel: 'SERI CAKRA PALAH • IKON BLITAR',
+    price: 175000,
+    priceLabel: 'Rp 175.000',
+    image: 'assets/images/batik/Cakra Palah Remukan.jpeg',
+    shortDesc: 'Perpaduan motif klasik Cakra Palah dengan efek retakan malam (remukan) yang artistik.',
+    philosophy: 'Tekstur remukan melambangkan ketangguhan dan keindahan yang lahir dari proses pembatikan tradisional.',
+    specs: 'Ukuran ± 200 cm × 115 cm • Bahan Katun Primisima Halus • Produksi Griya Batik Zakia'
+  },
+  {
+    id: 'koi-cakra-palah',
+    sku: 'BZ-CP-03',
+    stok: 'Tersedia',
+    name: 'Batik Koi Cakra Palah',
+    category: 'cakra-palah',
+    categoryLabel: 'SERI CAKRA PALAH • IKON BLITAR',
+    price: 175000,
+    priceLabel: 'Rp 175.000',
+    image: 'assets/images/batik/Koi Cakra Palah.jpeg',
+    shortDesc: 'Kombinasi elegan ornamen Cakra Palah dengan gerak ikan koi yang menjadi kebanggaan Blitar.',
+    philosophy: 'Menghadirkan doa keberuntungan, kelancaran rezeki, dan ketekunan dalam setiap goresan canting.',
+    specs: 'Ukuran ± 200 cm × 115 cm • Bahan Katun Primisima Halus • Produksi Griya Batik Zakia'
+  },
+  {
+    id: 'laba-laba-cakra-palah',
+    sku: 'BZ-CP-04',
+    stok: 'Tersedia',
+    name: 'Batik Laba-Laba Cakra Palah',
+    category: 'cakra-palah',
+    categoryLabel: 'SERI CAKRA PALAH • IKON BLITAR',
+    price: 175000,
+    priceLabel: 'Rp 175.000',
+    image: 'assets/images/batik/Laba-laba Cakra Palah.jpeg',
+    shortDesc: 'Eksplorasi kontemporer motif jaring laba-laba berpadu harmonis dengan ornamen Cakra Palah.',
+    philosophy: 'Melambangkan ketelitian, kesabaran perajin, dan kekuatan jejaring persaudaraan.',
+    specs: 'Ukuran ± 200 cm × 115 cm • Bahan Katun Primisima Halus • Produksi Griya Batik Zakia'
+  },
+  {
+    id: 'sajugo',
+    sku: 'BZ-JG-01',
+    stok: 'Tersedia',
+    name: 'Batik Sajugo (Khas Desa Jugo)',
+    category: 'khas-jugo',
+    categoryLabel: 'VARIASI KHAS DESA JUGO',
+    price: 175000,
+    priceLabel: 'Rp 175.000',
+    image: 'assets/images/batik/Sajugo.jpeg',
+    shortDesc: 'Motif kebanggaan Desa Jugo, Kecamatan Kesamben, yang merepresentasikan kearifan lokal masyarakat.',
+    philosophy: 'Sajugo bermakna satu tujuan dan keselarasan hidup warga Desa Jugo dalam merawat tradisi.',
+    specs: 'Ukuran ± 200 cm × 115 cm • Bahan Katun Primisima Halus • Produksi Griya Batik Zakia'
+  },
+  {
+    id: 'sinabdo',
+    sku: 'BZ-JG-02',
+    stok: 'Tersedia',
+    name: 'Batik Sinabdo',
+    category: 'khas-jugo',
+    categoryLabel: 'VARIASI KHAS DESA JUGO',
+    price: 175000,
+    priceLabel: 'Rp 175.000',
+    image: 'assets/images/batik/Sinabdo.jpeg',
+    shortDesc: 'Motif bernuansa klasik Jawa yang memancarkan kewibawaan dan keteduhan pemakainya.',
+    philosophy: 'Terinspirasi dari kata Sabdo (titah kebajikan), menghadirkan pesan tutur kata dan laku yang mulia.',
+    specs: 'Ukuran ± 200 cm × 115 cm • Bahan Katun Primisima Halus • Produksi Griya Batik Zakia'
+  },
+  {
+    id: 'kuda-lumping',
+    sku: 'BZ-JG-03',
+    stok: 'Tersedia',
+    name: 'Batik Kuda Lumping',
+    category: 'khas-jugo',
+    categoryLabel: 'VARIASI KHAS DESA JUGO',
+    price: 175000,
+    priceLabel: 'Rp 175.000',
+    image: 'assets/images/batik/Kuda Lumping.jpeg',
+    shortDesc: 'Mengangkat semangat kesenian tradisional Jaranan/Kuda Lumping yang hidup di Blitar.',
+    philosophy: 'Merayakan energi gotong royong, keberanian, dan kelestarian seni pertunjukan rakyat Blitar.',
+    specs: 'Ukuran ± 200 cm × 115 cm • Bahan Katun Primisima Halus • Produksi Griya Batik Zakia'
+  },
+  {
+    id: 'batik-komisi-burung-enggang',
+    sku: 'BZ-KM-01',
+    stok: 'Tersedia',
+    name: 'Batik Komisi — Burung Enggang',
+    category: 'batik-komisi',
+    categoryLabel: 'BATIK KOMISI EKSKLUSIF',
+    price: 175000,
+    priceLabel: 'Rp 175.000',
+    image: 'assets/images/batik/Batik Komisi Burung Enggang.jpeg',
+    shortDesc: 'Karya pesanan khusus bermotif Burung Enggang dengan detail garis halus dan komposisi anggun.',
+    philosophy: 'Simbol keluhuran derajat, kepemimpinan, dan harmoni budaya Nusantara.',
+    specs: 'Ukuran ± 200 cm × 115 cm • Bahan Katun Primisima Halus • Produksi Griya Batik Zakia'
+  },
+  {
+    id: 'batik-komisi-iphi-1',
+    sku: 'BZ-KM-02',
+    stok: 'Tersedia',
+    name: 'Batik Komisi — Motif IPHI (Varian I)',
+    category: 'batik-komisi',
+    categoryLabel: 'BATIK KOMISI EKSKLUSIF',
+    price: 175000,
+    priceLabel: 'Rp 175.000',
+    image: 'assets/images/batik/Batik Komisi – Motif IPHI.jpeg',
+    shortDesc: 'Desain batik seragam khusus untuk Ikatan Persaudaraan Haji Indonesia (IPHI).',
+    philosophy: 'Menyatukan identitas kebersamaan dan kekhidmatan keluarga besar IPHI.',
+    specs: 'Ukuran ± 200 cm × 115 cm • Bahan Katun Primisima Halus • Produksi Griya Batik Zakia'
+  },
+  {
+    id: 'batik-komisi-iphi-2',
+    sku: 'BZ-KM-03',
+    stok: 'Tersedia',
+    name: 'Batik Komisi — Motif IPHI (Varian II)',
+    category: 'batik-komisi',
+    categoryLabel: 'BATIK KOMISI EKSKLUSIF',
+    price: 175000,
+    priceLabel: 'Rp 175.000',
+    image: 'assets/images/batik/Batik Komisi – Motif IPHI (2).jpeg',
+    shortDesc: 'Varian warna alternatif Motif IPHI dengan perpaduan corak khas Griya Batik Zakia.',
+    philosophy: 'Menawarkan pilihan palet warna teduh dan berwibawa untuk kebutuhan seragam lembaga maupun acara resmi.',
+    specs: 'Ukuran ± 200 cm × 115 cm • Bahan Katun Primisima Halus • Produksi Griya Batik Zakia'
   }
-
-  function buildWhatsAppUrl(message) {
-    return `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
-  }
-
-  function renderProducts(filter) {
-    currentFilter = filter;
-    if (!gridEl) return;
-
-    const list =
-      filter === 'all'
-        ? BATIK_PRODUCTS
-        : BATIK_PRODUCTS.filter((item) => item.category === filter);
-
-    gridEl.innerHTML = '';
-
-    list.forEach((product) => {
-      const isOut = (product.stok || '').toLowerCase() === 'habis';
-      const isLow = (product.stok || '').toLowerCase() === 'stok menipis';
-      const waLink = buildWhatsAppUrl(buildOrderMessage(product, 1));
-
-      const stokBadgeColor = isOut
-        ? 'background:#3a1818;color:#ff8a80;'
-        : isLow
-        ? 'background:#3a2e14;color:#ffd54f;'
-        : 'background:#163020;color:#81c784;';
-
-      const card = document.createElement('article');
-      card.className = 'product-card';
-      card.innerHTML = `
-        <div class="product-img-wrap" data-id="${product.id}">
-          <img src="${product.image}" alt="${product.name}" loading="lazy" />
-          <span class="product-badge" style="${stokBadgeColor}">${product.stok || 'Tersedia'}</span>
-        </div>
-        <div class="product-body">
-          <span class="product-cat">${product.categoryLabel} • ${product.sku || ''}</span>
-          <h3 class="product-title">${product.name}</h3>
-          <p class="product-desc">${product.shortDesc}</p>
-          <div class="product-footer">
-            <div>
-              <span class="price-label">Harga Kain</span>
-              <div class="product-price">${product.priceLabel}</div>
-            </div>
-            <div class="card-actions">
-              <button type="button" class="btn-detail" data-id="${product.id}">Detail</button>
-              <a href="${waLink}" target="_blank" rel="noopener" class="btn-buy" ${
-                isOut ? 'style="opacity:0.5;pointer-events:none;"' : ''
-              }>${isOut ? 'Habis' : 'Pesan WA'}</a>
-            </div>
-          </div>
-        </div>
-      `;
-      gridEl.appendChild(card);
-    });
-
-    gridEl.querySelectorAll('[data-id]').forEach((el) => {
-      el.addEventListener('click', () => openProductModal(el.dataset.id));
-    });
-  }
-
-  function openProductModal(productId) {
-    const product = BATIK_PRODUCTS.find((p) => p.id === productId);
-    if (!product || !modal || !modalBody) return;
-
-    let qty = 1;
-    const isOut = (product.stok || '').toLowerCase() === 'habis';
-
-    modalBody.innerHTML = `
-      <div class="modal-grid">
-        <div class="modal-img">
-          <img src="${product.image}" alt="${product.name}" />
-        </div>
-        <div class="modal-info">
-          <span class="product-cat">${product.categoryLabel} • SKU: ${product.sku || '-'}</span>
-          <h3>${product.name}</h3>
-          <div class="modal-price">${product.priceLabel} <small style="font-size:0.85rem;color:#aaa;">(${product.stok || 'Tersedia'})</small></div>
-          <p class="modal-philosophy">${product.philosophy}</p>
-          <p class="modal-specs">${product.specs}</p>
-
-          <div class="qty-row">
-            <label for="modalQty">Jumlah (lembar):</label>
-            <input type="number" id="modalQty" min="1" max="100" value="1" />
-          </div>
-
-          <div class="modal-cta-group">
-            <a id="modalWaBtn" href="${buildWhatsAppUrl(buildOrderMessage(product, 1))}" target="_blank" rel="noopener" class="btn-buy" ${
-              isOut ? 'style="opacity:0.5;pointer-events:none;"' : ''
-            }>
-              ${isOut ? 'Stok Habis' : 'Pesan via WhatsApp'}
-            </a>
-            <a href="${SHOP_CONFIG.instagramUrl}" target="_blank" rel="noopener" class="btn-detail">
-              DM Instagram
-            </a>
-          </div>
-        </div>
-      </div>
-    `;
-
-    const qtyInput = document.getElementById('modalQty');
-    const waBtn = document.getElementById('modalWaBtn');
-    if (qtyInput && waBtn) {
-      qtyInput.addEventListener('input', () => {
-        qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
-        waBtn.href = buildWhatsAppUrl(buildOrderMessage(product, qty));
-      });
-    }
-
-    modal.classList.add('open');
-  }
-
-  if (closeModalBtn && modal) {
-    closeModalBtn.addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.remove('open');
-    });
-  }
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderProducts(btn.dataset.filter || 'all');
-    });
-  });
-
-  async function syncLiveCatalog() {
-    if (
-      typeof SHOP_CONFIG === 'undefined' ||
-      !SHOP_CONFIG.apiUrl ||
-      !SHOP_CONFIG.apiUrl.startsWith('http')
-    ) {
-      return;
-    }
-    try {
-      const res = await fetch(SHOP_CONFIG.apiUrl);
-      const data = await res.json();
-      if (data.ok && Array.isArray(data.items)) {
-        const existingMap = new Map(BATIK_PRODUCTS.map((p) => [p.id, p]));
-        data.items.forEach((live) => {
-          if (existingMap.has(live.id)) {
-            const prod = existingMap.get(live.id);
-            if (live.sku) prod.sku = live.sku;
-            if (live.harga) {
-              prod.price = Number(live.harga);
-              prod.priceLabel = formatRupiah(prod.price);
-            }
-            if (live.stok) prod.stok = live.stok;
-          } else if (live.nama) {
-            const priceNum = Number(live.harga) || 175000;
-            BATIK_PRODUCTS.unshift({
-              id: live.id,
-              sku: live.sku || 'BZ-NEW',
-              stok: live.stok || 'Tersedia',
-              name: live.nama,
-              category: live.kategori || 'khas-jugo',
-              categoryLabel: CATEGORY_LABELS[live.kategori] || 'KOLEKSI BATIK ZAKIA',
-              price: priceNum,
-              priceLabel: formatRupiah(priceNum),
-              image: live.gambar || 'assets/images/batik/Cakra Palah.jpeg',
-              shortDesc: live.deskripsi || 'Koleksi batik khas Griya Batik Zakia Desa Jugo, Kabupaten Blitar.',
-              philosophy: live.filosofi || 'Karya perajin perempuan Desa Jugo, Kecamatan Kesamben, Kabupaten Blitar.',
-              specs: 'Ukuran ± 200 cm × 115 cm • Bahan Katun Primisima Halus • Produksi Griya Batik Zakia'
-            });
-          }
-        });
-      }
-    } catch (_) {
-      // Tetap gunakan data bawaan jika offline
-    }
-  }
-
-  renderProducts('all');
-  syncLiveCatalog().then(() => renderProducts(currentFilter));
-});
+];
